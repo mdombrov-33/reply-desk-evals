@@ -1,7 +1,7 @@
 import { mastra } from "../mastra";
 import { db } from "../lib/db";
 
-const PROMPT_VERSION = "v1";
+const PROMPT_VERSION = process.env.REPLY_DESK_PROMPT_VERSION ?? "v2";
 const limit = Number(process.argv[2] ?? 120);
 
 const agent = mastra.getAgentById("drafter");

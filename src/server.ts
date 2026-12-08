@@ -162,7 +162,8 @@ app.post("/api/tag", async (c) => {
     args: [trace_id, prompt, labeler],
   });
 
-  if (!trace.rows.length) return c.json({ error: "Failed trace not found" }, 404);
+  if (!trace.rows.length)
+    return c.json({ error: "Failed trace not found" }, 404);
 
   const uniqueModes = [...new Set(modes)];
   await db.batch(
@@ -183,9 +184,15 @@ app.post("/api/tag", async (c) => {
 });
 
 app.get("/api/context", (c) => {
+  const prompt = c.req.query("prompt") ?? "v1";
+
+  if (prompt !== "v1" && prompt !== "v2") {
+    return c.json({ error: "Unknown prompt version" }, 400);
+  }
+
   return c.json({
     persona: readFileSync("data/persona.md", "utf8"),
-    spec: readFileSync("docs/spec.md", "utf8"),
+    spec: readFileSync(`docs/specs/${prompt}.md`, "utf8"),
   });
 });
 

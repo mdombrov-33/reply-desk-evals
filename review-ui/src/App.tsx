@@ -135,7 +135,7 @@ export default function App() {
     let cancelled = false;
 
     Promise.all([
-      request<Context>("/api/context"),
+      request<Context>(`/api/context?${query}`),
       request<ReviewResponse>(`${NEXT_ENDPOINT}?${query}`),
     ])
       .then(([contextData, reviewData]) => {
@@ -273,7 +273,9 @@ export default function App() {
             </h1>
 
             <p className="text-sm text-muted-foreground">
-              {TAGGING ? "Axial coding workspace" : "Human evaluation workspace"}
+              {TAGGING
+                ? "Axial coding workspace"
+                : "Human evaluation workspace"}
             </p>
           </div>
 
@@ -442,7 +444,9 @@ export default function App() {
                           }`}
                         >
                           <div className="flex items-center justify-between">
-                            <span className="text-sm font-medium">{mode.label}</span>
+                            <span className="text-sm font-medium">
+                              {mode.label}
+                            </span>
                             <span className="text-xs text-muted-foreground">
                               {selected ? "✓" : "○"}
                             </span>

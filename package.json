@@ -19,14 +19,16 @@
   "dependencies": {
     "@mastra/core": "1.87.0",
     "@mastra/duckdb": "1.19.3",
-    "@mastra/libsql": "1.33.0",
+    "@mastra/evals": "^1.10.13",
+    "@mastra/libsql": "^1.33.0",
     "@mastra/memory": "1.42.0",
     "@mastra/observability": "1.24.4",
     "zod": "^4.5.0"
   },
   "devDependencies": {
-    "@types/node": "latest",
+    "@types/node": "^26.6.11",
     "mastra": "1.41.0",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

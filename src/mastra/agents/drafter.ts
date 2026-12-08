@@ -2,9 +2,11 @@ import { Agent } from "@mastra/core/agent";
 import { Memory } from "@mastra/memory";
 
 import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 
-const persona = readFileSync("data/persona.md", "utf8");
+const root = process.env.REPLY_DESK_ROOT ?? process.cwd();
 
+const persona = readFileSync(resolve(root, "data/persona.md"), "utf8");
 export const drafter = new Agent({
   id: "drafter",
   name: "Reply Drafter",

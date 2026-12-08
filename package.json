@@ -5,7 +5,7 @@
   "main": "index.js",
   "private": true,
   "scripts": {
-    "dev": "mastra dev",
+    "dev": "REPLY_DESK_ROOT=\"$PWD\" mastra dev",
     "build": "mastra build",
     "start": "mastra start"
   },

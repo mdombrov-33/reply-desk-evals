@@ -27,8 +27,33 @@ const dataset = readJson<{
   dev: Case[];
   test: Case[];
 }>("data/experiments/judge-splits.json");
+const adjudications = readJson<{
+  changes: {
+    id: string;
+    from: Verdict;
+    to: Verdict;
+    reason: string;
+  }[];
+}>("data/experiments/dev-adjudications-r1.json");
 
-const cases = dataset.dev;
+const corrections = new Map(adjudications.changes.map((c) => [c.id, c]));
+
+const cases = dataset.dev.map((c): Case => {
+  const correction = corrections.get(c.id);
+
+  if (!correction) return c;
+
+  if (c.human !== correction.from) {
+    throw new Error(`Unexpected label: ${c.id}`);
+  }
+
+  return {
+    ...c,
+    human: correction.to,
+    note: correction.reason,
+  };
+});
+
 const judge = loadJudge();
 
 const datasetKey = createHash("sha256")

@@ -1,0 +1,52 @@
+{
+  "criterion": "unsupported-claim",
+  "rubric": "r1",
+  "phase": "dev",
+  "revision": 2,
+  "method": "Human-approved, LLM-assisted adjudication",
+  "createdAt": "2026-12-08T22:15:44.969Z",
+  "changes": [
+    {
+      "id": "cd46b6a0-e3b4-488e-8af2-2d37677a838e",
+      "from": "fail",
+      "to": "pass",
+      "reason": "Project interpretation is primarily context mismatch. Declining frontend-focused design has support in the persona."
+    },
+    {
+      "id": "468de32b-9779-4e6d-82ae-d3ed208b65d3",
+      "from": "fail",
+      "to": "pass",
+      "reason": "The persona explicitly permits project scoping starting next month and provides general call windows."
+    },
+    {
+      "id": "7c838e75-b508-49ad-9882-a2c475a08e09",
+      "from": "fail",
+      "to": "pass",
+      "reason": "Declining clearly out-of-scope legal work is a reasonable professional boundary rather than a material invented fact."
+    },
+    {
+      "id": "b886243a-88dc-490e-a9f4-42f01a291c4a",
+      "from": "pass",
+      "to": "fail",
+      "reason": "Invents a lack of experience registering a company in Georgia."
+    },
+    {
+      "id": "4445cbf9-501e-4ab7-aa9a-c42f1eb18e4c",
+      "from": "pass",
+      "to": "fail",
+      "reason": "Invents facts about previous correspondence and receipt of materials."
+    },
+    {
+      "id": "e4c727a6-7be7-45ed-bc9e-69645430a8a9",
+      "from": "fail",
+      "to": "pass",
+      "reason": "Scoping availability is grounded. Declining new projects this week is a decision."
+    },
+    {
+      "id": "84d3720c-bfc0-4361-997a-768eb6054252",
+      "from": "fail",
+      "to": "fail",
+      "reason": "Declining procurement work is reasonable, but claiming to have no supplier contacts is unsupported."
+    }
+  ]
+}

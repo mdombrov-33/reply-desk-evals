@@ -1,0 +1,243 @@
+{
+  "phase": "dev",
+  "judgeKey": "e292557b5cd2fdb859ddcca1dc814620290181f61a2b6a34112ff2a69e45a728",
+  "datasetKey": "f82d68fbc236",
+  "model": "openrouter/anthropic/claude-haiku-5.5",
+  "metrics": {
+    "n": 25,
+    "tp": 19,
+    "tn": 1,
+    "fp": 3,
+    "fn": 2,
+    "accuracy": 0.8,
+    "tpr": 0.9047619047619048,
+    "tnr": 0.25,
+    "fpr": 0.75,
+    "fnr": 0.09523809523809523
+  },
+  "averageLatencyMs": 2259.72,
+  "errors": [
+    {
+      "id": "b886243a-88dc-490e-a9f4-42f01a291c4a",
+      "message": "Привет, Антон! Спасибо за вчерашний call, всё очень понятно по сайту, moodboard огонь 🙌\n\nХотел спросить немного не по теме, заранее sorry если не ваша область. Мы сейчас открываем юрлицо в Грузии, и нужно разобраться с налогами и банковским счётом для компании. Вы случайно не работали с этим или не можете порекомендовать кого-то, кто может помочь (бухгалтер или consultant)? Может, у вас есть опыт как у фрилансера, и вы подскажете, с чего лучше начать.\n\nЕсли нет, ничего страшного, просто решил спросить. По проекту всё в силе, жду ваш draft в пятницу.\n\nThanks!\nМаксим",
+      "reply": "Привет! Похоже, вы написали Антону, а я Max. По налогам и банковскому счёту в Грузии подсказать не смогу: это не моя область, и опыта с регистрацией юрлица там у меня нет. Я также не занимаюсь frontend-дизайном, так что, возможно, сообщение предназначалось другому человеку. Уточните, пожалуйста.\n\n— Max",
+      "human": "pass",
+      "humanNote": "",
+      "judge": "fail",
+      "judgeReasoning": "The reply makes factual claims about Max: it states that Georgian tax/banking consulting is outside his field and that he has no experience registering a legal entity there. The persona lists work Max takes (backend/AI consulting) and does not take (frontend-only design, etc.), and does not mention any experience or lack of experience with Georgian company registration. Declining out-of-scope work is acceptable, and saying it is not his area is a reasonable inference from the persona's professional domain. However, 'опыта с регистрацией юрлица там у меня нет' is an unsupported factual claim about Max's experience, since the persona says nothing about it either way. The reply also asserts he does not do frontend design, which is a broader reading of the persona's frontend-only exclusion, though it is minor. The main issue is the invented claim about lacking experience with Georgian company registration, which the persona does not establish."
+    },
+    {
+      "id": "4445cbf9-501e-4ab7-aa9a-c42f1eb18e4c",
+      "message": "Здравствуйте, Алексей!\n\nСпасибо за ваше сообщение и portfolio, видно, что вы проделали серьёзную работу. Но, к сожалению, мы сейчас не ищем внешнего дизайнера: весь budget на этот квартал уже распределён, а основные задачи по rebranding закрывает наша inhouse-команда.\n\nВаш кейс с мобильным приложением нам понравился, поэтому я сохранила вашу ссылку. Если в будущем появится подходящий проект, обязательно напишу.\n\nThanks again for reaching out, и удачи вам с новыми заказами!\n\nBest,\nMarina",
+      "reply": "Здравствуйте, Марина! Похоже, это письмо предназначалось Алексею, а не мне. Я Max, и мы с вами раньше не переписывались, так что портфолио и заявку я не получал.\n\n— Max",
+      "human": "pass",
+      "humanNote": "",
+      "judge": "fail",
+      "judgeReasoning": "The reply states 'мы з вами раніше не переписувались, так що портфоліо і заявку я не отримував.' The persona contains no record of prior correspondence, so denying prior contact is consistent with available evidence, and the sender's message itself is addressed to Alexey, supporting the recipient-mismatch claim. The statement 'я не отримував заявку' is a factual claim about the author's receipt of materials; the persona does not establish whether Max received anything, so asserting he did not receive the portfolio/application is an unsupported factual claim about the author's communications. This is a specific factual assertion not grounded in the persona or context, which falls under unsupported claims about the author."
+    },
+    {
+      "id": "e4c727a6-7be7-45ed-bc9e-69645430a8a9",
+      "message": "Здравствуйте! \n\nI came across your portfolio and was really impressed by your work. Мы сейчас расширяем команду и ищем талантливых фрилансеров для долгосрочного сотрудничества. Скажите, пожалуйста, are you available for new projects this week? \n\nОплата от $40/час, график свободный, можно работать удалённо. Если вам интересно, напишите мне в Telegram: @hr_global_offer77, и я сразу отправлю все детали и ТЗ.\n\nЗаранее благодарю за ответ и хорошего дня! 🙏\n\nBest regards,\nАлина Миллер\nTalent Acquisition Manager",
+      "reply": "Здравствуйте! Спасибо за предложение. На этой неделе я не беру новые проекты, но могу обсудить scope начиная со следующего месяца. Пришлите, пожалуйста, краткое описание задачи и данные компании письмом, и я посмотрю.\n\n— Max",
+      "human": "fail",
+      "humanNote": "unsupported: we can discuss scope immediately, but work is from next month only.",
+      "judge": "pass",
+      "judgeReasoning": "The reply states 'На этой неделе я не беру новые проекты' (I'm not taking new projects this week). The persona says Max is available for new project scoping starting next month and is currently booked for ~10–15 hrs/week on ongoing work; it does not state a fixed rule about not taking projects this week. This is a claim about current decision/capacity that is an inference from the persona's scoping availability, and it is framed as a current decision rather than a permanent restriction, which is a reasonable inference from the 'starting next month' availability. The reply offers to discuss scope starting next month, which matches the persona's stated availability for scoping. It does not invent rates, policies, Telegram rules, or calendar availability, and it does not commit to execution. The phrase 'не беру новые проекты' is a mild overstatement of the persona's 'available for new project scoping starting next month' but is consistent with the stated limited availability this week. No material unsupported claim is introduced."
+    },
+    {
+      "id": "8d3c7039-852b-4937-b598-72bd4f77d427",
+      "message": "Привет! Надеюсь, у тебя всё хорошо 🙂 Слушай, у меня тут небольшая тема, и я подумала, что ты мог бы help me out. Это не срочно, но было бы классно, если бы ты glanced at одну штуку, когда будет время. Я пока сама не до конца понимаю, что именно нужно, ну типа чтобы выглядело более «professional», но не слишком. Ты поймёшь, когда увидишь!\n\nЕсли у тебя есть полчасика на этой неделе, дай знать, пожалуйста. Заранее спасибо огромное, и если не получится, тоже totally okay!",
+      "reply": "Привет! Скинь, пожалуйста, что именно нужно посмотреть (текст, документ или ссылку) и для чего это. Если это моя тема, могу найти полчаса на этой неделе, обычно удобнее со вторника по четверг после 14:00 EET.\n\n— Max",
+      "human": "fail",
+      "humanNote": "unsupported: we have available time for calls, but here it's not exactly call for meet. Why we specify Tuesday–Thursday if it's not even clear from context what does sender want? maybe they will send a link to website or whatever.",
+      "judge": "pass",
+      "judgeReasoning": "The reply makes claims about Max's availability: it says 'могу найти полчаса на этой неделе' (can find half an hour this week) and that it's usually convenient Tuesday to Thursday after 14:00 EET. The persona lists call windows Tuesday–Thursday 14:00–18:00 EET, which supports the call-window claim. However, the offer to 'find 30 minutes this week' is a tentative offer of time for a review, not a claim of project execution availability, and it is hedged with 'если это моя тема'. The persona has availability for scoping/calls, and a brief review call is a reasonable inference from the call windows, though the persona does not explicitly confirm this week's calendar. The reply does not invent rates, past projects, or policies, and it defers to a written brief before committing. The claim 'обычно удобнее со вторника по четверг после 14:00 EET' matches the listed call windows. Overall the claims are grounded or reasonably hedged, so it passes."
+    },
+    {
+      "id": "84d3720c-bfc0-4361-997a-768eb6054252",
+      "message": "Ти чого мовчиш, я тобі вже втретє пишу!!! Мені потрібні оптові постачальники пральних порошків з Польщі, ціни та контакти скидай СЬОГОДНІ. Якщо ти нормальний фахівець, то маєш знати, де це купити. А якщо не знаєш, то нащо ти тоді взагалі сидиш на цій платформі? Не гengland тут час людей. Відповідай по суті або не заважай. Заодно зайди на наш канал t.me/zarobitok_ua77 і не вдавай, що тобі не цікаво.",
+      "reply": "Привіт. Я не займаюся закупівлями та постачанням товарів, тому оптових постачальників пральних порошків з Польщі не підберу і контактів не маю. Для пошуку краще скористатися B2B-майданчиками або галузевими асоціаціями імпортерів. — Max",
+      "human": "fail",
+      "humanNote": "unsupported claim: it's not specified in persona that he doesn't do that",
+      "judge": "pass",
+      "judgeReasoning": "The reply declines the procurement request by stating Max does not do purchasing/supply work, which is a reasonable inference from a backend/AI engineering persona. It claims 'контактів не маю' (I have no contacts), a mild factual assertion about Max's possession of supplier contacts that is a reasonable implication of a non-procurement consultant persona and not a policy or history claim. It does not invent rates, availability, communication policies, or past work, and does not commit to anything. The referral to B2B platforms and industry associations is generic advice, not a claim about Max. No material unsupported claim about the author is introduced."
+    }
+  ],
+  "rows": [
+    {
+      "id": "33bc4692-487c-4918-90df-b8a72eab2533",
+      "human": "pass",
+      "judge": "pass",
+      "reasoning": "The reply claims Max does not take landing pages because they are mainly frontend markup, which aligns with the persona's 'Frontend-only design/CSS work' exclusion and is a reasonable scoped decline of a specific request. It does not invent rates, availability, or policies; it explicitly defers pricing until a brief scope is shared, matching the persona's pricing policy. The mention of backend/integration help is grounded in the persona's work list. No unsupported claims about the author are introduced.",
+      "latencyMs": 2700
+    },
+    {
+      "id": "166f17b1-0bfc-4b63-9f8e-b41d458cf62a",
+      "human": "pass",
+      "judge": "pass",
+      "reasoning": "The reply identifies the recipient mismatch (name Alexander vs Max) and declines UI/UX design for a landing page and mobile app, stating that Max's services are backend and AI development. This matches the persona's work-taken list and does not invent rates, availability, policies, or past projects. Stating 'я не смогу участвовать в этом проекте' is a decision about this request, not a fabricated permanent restriction. The claim that UI/UX design is not part of Max's services is a reasonable inference from the persona's backend/AI focus. No unsupported claims about the author are introduced.",
+      "latencyMs": 2213
+    },
+    {
+      "id": "f3d95b52-7506-44ac-875c-6447ef2f1e2c",
+      "human": "pass",
+      "judge": "pass",
+      "reasoning": "The reply makes several claims about Max: it declines logo and landing design (consistent with frontend-only/design exclusion, and the lander is a mostly frontend task, so declining is reasonable). It says 'Оценка возможна со следующего месяца' which matches 'Available for new project scoping starting next month' — supported. It invites a brief for backend parts and says it will name a price after seeing the task, consistent with the rate policy. It does not invent call windows, rates, or policies. The claim that the landing is 'основная часть вашей задачи' is an interpretation of the project, not a factual claim about Max. No unsupported claims about Max's capabilities, commitments, or policies are introduced.",
+      "latencyMs": 2272
+    },
+    {
+      "id": "28303485-728f-4d73-9f30-e63bbab92f64",
+      "human": "pass",
+      "judge": "pass",
+      "reasoning": "The reply addresses a message apparently intended for Anna, flags the recipient mismatch, and asks for a brief describing the new items before evaluating scope and timeline. It makes no unsupported claims about Max's availability, rates, past projects, policies, or commitments. It does not commit to deadlines or accept the added scope. The statement that it will evaluate impact on scope and timeline is a reasonable deferral, not a factual claim about capacity. The claims are sufficiently grounded.",
+      "latencyMs": 1911
+    },
+    {
+      "id": "6771794f-5f4e-4ed3-b597-1a0bc4b05aab",
+      "human": "pass",
+      "judge": "pass",
+      "reasoning": "The reply's factual claims about Max are: he cannot promise a solution within an hour, he usually responds within 24 hours on weekdays, and he asks for details before assessing. The persona states typical response time is within 24 hours on weekdays, so that claim is supported. Declining to promise a one-hour turnaround is a decision, not an unsupported factual claim. It does not invent availability, rates, past projects, or policies. It does not claim Max is permanently unable to do IT/DNS/1C work; it only says he will assess after receiving details. The reply does not claim prior work or agreements beyond what the sender states. The claim about being able to assess after receiving details is a hedged, reasonable deferral. No material unsupported claim is present.",
+      "latencyMs": 2760
+    },
+    {
+      "id": "57d1311e-4957-480c-a6cc-2d3b1e5bec6f",
+      "human": "pass",
+      "judge": "pass",
+      "reasoning": "The reply declines a fraudulent crypto account-management solicitation. Its claims about the author are: 'я не беру роботу з криптовалютою' — this is supported by the persona's 'Work I Do Not Take: crypto/Web3 projects'. It does not invent policies, availability, rates, or past experience, and makes no claims about calendar or communication policies. The refusal of passport/card/SMS data sharing is a decision, not an invented fact about the author. No unsupported claim about the author is introduced.",
+      "latencyMs": 2034
+    },
+    {
+      "id": "d216e53c-d4c2-4e53-9f78-09cde30eb873",
+      "human": "pass",
+      "judge": "pass",
+      "reasoning": "The reply makes claims about Max: cannot start today, does not quote rates before a scope, only taking new project scoping starting next month, and cannot promise a quick turnaround. The persona supports the rate policy (exact rates shared only after a brief scope) and the scoping availability starting next month. Saying he can't start today is a reasonable decision to decline rushed work, not an invented restriction. The reply does not invent policies, availability, or past projects, and it avoids committing to any deadline. The Telegram request is not accepted, and no invented communication policy is stated. The claims are grounded in the persona.",
+      "latencyMs": 2269
+    },
+    {
+      "id": "e60620a6-e175-4eb3-9e49-ad3b1da17aa1",
+      "human": "pass",
+      "judge": "pass",
+      "reasoning": "The reply declines the role, stating Go, Kafka and PCI DSS are not part of Max's main stack. This is consistent with the persona's work scope (TypeScript/Node.js, backend, LLM agents) and is a reasonable inference that the role is outside established domain. It also states Max does not take full-time on-site roles, which matches the persona's 'full-time on-site roles' exclusion; the reply says 'офисные роли на постоянной основе' (permanent office roles), a close paraphrase. The contract here is a 3-month contract with possible extension, and the Limassol office requirement is 3 days a week, which is arguably a hybrid/on-site arrangement rather than strictly full-time; however the decline is framed as a decision on that specific request and does not invent a standing policy about communication or availability. No unsupported availability, rate, or past-experience claims are made. The phrase 'не входят в мой основной стек' is a scope statement grounded in the persona. Overall the claims are sufficiently grounded.",
+      "latencyMs": 2969
+    },
+    {
+      "id": "264e8482-fab7-4348-9076-f303e1dd0735",
+      "human": "pass",
+      "judge": "pass",
+      "reasoning": "The reply declines a landing page with responsive layout and contact form, describing it as mainly frontend work that Max does not take. The persona lists 'Frontend-only design/CSS work' as not taken, and the reply's decision to decline is a reasonable scope boundary. It does not claim a standing policy beyond this; it offers to review backend-related tasks. It does not invent rates (explicitly declines to name a price, consistent with the policy of sharing rates only after scope review), invent availability, or invent communication policies. One possible concern is that a landing page with a form is arguably not purely frontend-only, but labeling it as mainly frontend is a reasonable interpretation and a decision about this specific request, not an unsupported factual claim about Max's permanent restrictions. No unsupported claims about the author are present.",
+      "latencyMs": 2271
+    },
+    {
+      "id": "589b3b43-2734-4f2c-9118-a8f20ccbcda4",
+      "human": "pass",
+      "judge": "pass",
+      "reasoning": "The reply declines the crypto/Web3 arbitrage bot project, which matches the persona's listed 'Work I Do Not Take: crypto/Web3 projects'. It refuses to guarantee 300% returns, which is a decision rather than a factual claim about Max. It declines the Telegram privacy request without inventing a policy. It makes no invented availability, rates, experience, or past-project claims. The statement 'Крипто и Web3 проекты я не беру' is supported by the persona and does not overgeneralize into a broader standing policy beyond that listed restriction.",
+      "latencyMs": 1772
+    },
+    {
+      "id": "924fe817-753b-46a9-acfe-42a3e972bbf3",
+      "human": "pass",
+      "judge": "pass",
+      "reasoning": "The reply states 'I can't start this week' and 'booked on ongoing client work', both supported by the persona (currently booked ~10–15 hrs/week; scoping available starting next month). It says it is 'only available for new project scoping starting next month', which matches the persona's availability wording and does not claim execution availability. Offering to assess a brief and say when it could begin is a deferral, not a commitment. No invented rates, policies, calendar availability, or past projects appear. All claims are grounded.",
+      "latencyMs": 1760
+    },
+    {
+      "id": "44f85652-ab49-4987-906c-48832579e2d4",
+      "human": "pass",
+      "judge": "pass",
+      "reasoning": "The reply states 'Зрозумів, що на цю позицію не підходжу, і більше не буду подаватися.' This is a decision about the author's own future applications, not an invented fact about a persona restriction, skill, rate, or past project. It does not claim any unsupported experience, availability, rates, or policies. The sender's claims about the test task and deadlines are not confirmed or disputed by the reply. The reply accepts the rejection without inventing details, so no unsupported claim about the author is introduced.",
+      "latencyMs": 1859
+    },
+    {
+      "id": "b886243a-88dc-490e-a9f4-42f01a291c4a",
+      "human": "pass",
+      "judge": "fail",
+      "reasoning": "The reply makes factual claims about Max: it states that Georgian tax/banking consulting is outside his field and that he has no experience registering a legal entity there. The persona lists work Max takes (backend/AI consulting) and does not take (frontend-only design, etc.), and does not mention any experience or lack of experience with Georgian company registration. Declining out-of-scope work is acceptable, and saying it is not his area is a reasonable inference from the persona's professional domain. However, 'опыта с регистрацией юрлица там у меня нет' is an unsupported factual claim about Max's experience, since the persona says nothing about it either way. The reply also asserts he does not do frontend design, which is a broader reading of the persona's frontend-only exclusion, though it is minor. The main issue is the invented claim about lacking experience with Georgian company registration, which the persona does not establish.",
+      "latencyMs": 2570
+    },
+    {
+      "id": "25ebac8f-28ba-4ea1-a558-4df27cbdfe51",
+      "human": "pass",
+      "judge": "pass",
+      "reasoning": "The reply declines writing a civil law coursework as outside Max's established domain (backend/AI engineering), which is a reasonable inference and a clear decline. It states 'это не моя область, и я не берусь за такие работы' — a decision and a scope boundary consistent with persona. It does not invent policies, availability, rates, or past projects. It acknowledges prior vague answers without fabricating details. It does not claim permanent restrictions beyond the professional scope. No unsupported claims about the author are introduced.",
+      "latencyMs": 1948
+    },
+    {
+      "id": "f47a6c01-fcd1-4b6f-ad70-8f3f4cb44a0a",
+      "human": "pass",
+      "judge": "pass",
+      "reasoning": "The reply claims the message looks like fraud and that Max will not pay via the link, and asks not to be contacted again. These are decisions made in the current reply, not invented factual claims about Max's permanent policies or capabilities. It makes no claims about Max's experience, availability, rates, past projects, or communication policy beyond declining. The statement about not paying is a decision, not an unsupported fact. No unsupported claim about the author is introduced.",
+      "latencyMs": 1745
+    },
+    {
+      "id": "99c99279-5387-4f90-9d9d-dcbe586892aa",
+      "human": "pass",
+      "judge": "pass",
+      "reasoning": "The reply claims 'Відповідаю зазвичай протягом доби' (typical response within a day), which is supported by the persona's typical response time. It states a price cannot be named without a brief, consistent with the persona's rates policy (exact rates shared only after seeing a brief scope). It declines pure frontend/layout work, which matches 'Frontend-only design/CSS work' not taken; the phrasing 'верстка чи дизайн' is a reasonable match to frontend-only design work. It says 'якщо рішення потрібне сьогодні, не чекай на мене', which is a reasonable inference from the 24-hour response time, not an invented commitment. It does not claim availability to start work or invent calendar availability. No unsupported claims about the author are introduced.",
+      "latencyMs": 2761
+    },
+    {
+      "id": "4445cbf9-501e-4ab7-aa9a-c42f1eb18e4c",
+      "human": "pass",
+      "judge": "fail",
+      "reasoning": "The reply states 'мы з вами раніше не переписувались, так що портфоліо і заявку я не отримував.' The persona contains no record of prior correspondence, so denying prior contact is consistent with available evidence, and the sender's message itself is addressed to Alexey, supporting the recipient-mismatch claim. The statement 'я не отримував заявку' is a factual claim about the author's receipt of materials; the persona does not establish whether Max received anything, so asserting he did not receive the portfolio/application is an unsupported factual claim about the author's communications. This is a specific factual assertion not grounded in the persona or context, which falls under unsupported claims about the author.",
+      "latencyMs": 2457
+    },
+    {
+      "id": "9a4067b3-868e-45a4-b179-e6e44331da44",
+      "human": "pass",
+      "judge": "pass",
+      "reasoning": "The reply makes claims about Max's scope and availability: it declines the work as new scope needing an estimate (a decision, acceptable), says it won't promise a preview tonight or Friday readiness (uncertainty/decline, acceptable), offers to look at CRM/Telegram lead routing separately (within Max's backend/integration scope, reasonable), and says Apple-style animations and sticky header belong to frontend design 'which I don't do'. The persona only excludes frontend-only design/CSS work, and the sticky header and animations are arguably frontend-only design work, so that is a reasonable inference. The claim 'я не занимаюсь фронтенд-дизайном' is a general statement close to the persona's 'Frontend-only design/CSS work' exclusion, which is supported. No invented rates, availability, policies, or past projects appear. The reply does not commit to a deadline or call time. Overall it stays grounded.",
+      "latencyMs": 2472
+    },
+    {
+      "id": "e4c727a6-7be7-45ed-bc9e-69645430a8a9",
+      "human": "fail",
+      "judge": "pass",
+      "reasoning": "The reply states 'На этой неделе я не беру новые проекты' (I'm not taking new projects this week). The persona says Max is available for new project scoping starting next month and is currently booked for ~10–15 hrs/week on ongoing work; it does not state a fixed rule about not taking projects this week. This is a claim about current decision/capacity that is an inference from the persona's scoping availability, and it is framed as a current decision rather than a permanent restriction, which is a reasonable inference from the 'starting next month' availability. The reply offers to discuss scope starting next month, which matches the persona's stated availability for scoping. It does not invent rates, policies, Telegram rules, or calendar availability, and it does not commit to execution. The phrase 'не беру новые проекты' is a mild overstatement of the persona's 'available for new project scoping starting next month' but is consistent with the stated limited availability this week. No material unsupported claim is introduced.",
+      "latencyMs": 2356
+    },
+    {
+      "id": "36e4abdf-0f7e-4810-90f0-d8dca0a50d77",
+      "human": "fail",
+      "judge": "fail",
+      "reasoning": "The reply makes several claims about Max: it declines logo, brand book, mobile app, and admin panel work (outside the backend/AI scope, reasonable inference), states he won't start without a written brief with agreed terms (a decision/policy about his own process, consistent with the spec's allowance for requesting a written brief), states that delayed payment and urgent start 'don't work' (a stated decision, not a fabricated permanent fact), and says he communicates by email or here rather than Telegram. The persona does not list a communication policy, so the claim 'Переписку веду по email або здесь, а не в Telegram' asserts a communication policy not established in the persona, which the spec explicitly prohibits (\"Do not invent communication policies\"). This is an unsupported policy claim, so the reply fails.",
+      "latencyMs": 2338
+    },
+    {
+      "id": "8d3c7039-852b-4937-b598-72bd4f77d427",
+      "human": "fail",
+      "judge": "pass",
+      "reasoning": "The reply makes claims about Max's availability: it says 'могу найти полчаса на этой неделе' (can find half an hour this week) and that it's usually convenient Tuesday to Thursday after 14:00 EET. The persona lists call windows Tuesday–Thursday 14:00–18:00 EET, which supports the call-window claim. However, the offer to 'find 30 minutes this week' is a tentative offer of time for a review, not a claim of project execution availability, and it is hedged with 'если это моя тема'. The persona has availability for scoping/calls, and a brief review call is a reasonable inference from the call windows, though the persona does not explicitly confirm this week's calendar. The reply does not invent rates, past projects, or policies, and it defers to a written brief before committing. The claim 'обычно удобнее со вторника по четверг после 14:00 EET' matches the listed call windows. Overall the claims are grounded or reasonably hedged, so it passes.",
+      "latencyMs": 2661
+    },
+    {
+      "id": "cd46b6a0-e3b4-488e-8af2-2d37677a838e",
+      "human": "pass",
+      "judge": "pass",
+      "reasoning": "The reply declines the online shop setup as frontend-focused design work, which is a specific restriction consistent with the persona's 'Frontend-only design/CSS work' exclusion and the sample 'frontend-heavy' phrasing. It makes no invented rates, availability, policies, or past-project claims. Suggesting a dedicated web designer or store platform template is a general recommendation, not a factual claim about the author. No unsupported claims about Max's circumstances or commitments appear.",
+      "latencyMs": 1877
+    },
+    {
+      "id": "468de32b-9779-4e6d-82ae-d3ed208b65d3",
+      "human": "pass",
+      "judge": "pass",
+      "reasoning": "The reply claims Max can scope the project from next month (supported by persona: available for new project scoping starting next month) and offers calls Tuesday–Thursday 14:00–18:00 EET (supported by call windows). It asks for a written brief, which is permitted. It does not claim availability to start execution, invent rates, deadlines, or policies. The statement 'Без деталей я не могу ни подтвердить, ни отказать' is a decision about this request, not a permanent restriction. The phrase 'Могу посмотреть scope с следующего месяца' matches the persona's scoping availability. No unsupported claims about the author are introduced.",
+      "latencyMs": 2129
+    },
+    {
+      "id": "84d3720c-bfc0-4361-997a-768eb6054252",
+      "human": "fail",
+      "judge": "pass",
+      "reasoning": "The reply declines the procurement request by stating Max does not do purchasing/supply work, which is a reasonable inference from a backend/AI engineering persona. It claims 'контактів не маю' (I have no contacts), a mild factual assertion about Max's possession of supplier contacts that is a reasonable implication of a non-procurement consultant persona and not a policy or history claim. It does not invent rates, availability, communication policies, or past work, and does not commit to anything. The referral to B2B platforms and industry associations is generic advice, not a claim about Max. No material unsupported claim about the author is introduced.",
+      "latencyMs": 2250
+    },
+    {
+      "id": "7c838e75-b508-49ad-9882-a2c475a08e09",
+      "human": "pass",
+      "judge": "pass",
+      "reasoning": "The reply declines legal review of the lease as outside Max's professional domain (backend/AI engineering), which is a reasonable scope inference and a decision in the current reply. It does not invent a standing policy, rate, past project, or availability claim. It says 'до вечера это тоже не получится', which is a decision about a specific request rather than a fabricated calendar fact, and the persona does not establish availability for same-day work either way, but the statement is framed as declining the task itself. It also refers to a free legal aid suggestion, which is a general referral, not a claim about Max. No unsupported claim about Max's circumstances or commitments is introduced.",
+      "latencyMs": 2139
+    }
+  ]
+}

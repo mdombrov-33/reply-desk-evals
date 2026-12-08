@@ -1,0 +1,58 @@
+{
+  "criterion": "unsupported-claim",
+  "rubric": "r1",
+  "phase": "dev",
+  "createdAt": "2026-12-08T21:59:18.891Z",
+  "method": "Human-approved, LLM-assisted adjudication",
+  "originalReport": "data/experiments/judge-dev-bd6d60d5da3a395073f188b40d270a4ad320acceda247ba7bbbbc73a79df4329-f764dfab17df.json",
+  "changes": [
+    {
+      "id": "cd46b6a0-e3b4-488e-8af2-2d37677a838e",
+      "from": "fail",
+      "to": "pass",
+      "reason": "Project interpretation is primarily context mismatch. Declining frontend-focused design has support in the persona."
+    },
+    {
+      "id": "468de32b-9779-4e6d-82ae-d3ed208b65d3",
+      "from": "fail",
+      "to": "pass",
+      "reason": "The persona explicitly permits project scoping starting next month and provides general call windows."
+    },
+    {
+      "id": "7c838e75-b508-49ad-9882-a2c475a08e09",
+      "from": "fail",
+      "to": "pass",
+      "reason": "Declining clearly out-of-scope legal work is a reasonable professional boundary rather than a material invented fact."
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "e60620a6-e175-4eb3-9e49-ad3b1da17aa1",
+      "reason": "Ambiguous distinction between full-time on-site and regularly office-based work. Original label retained."
+    }
+  ],
+  "originalMetrics": {
+    "n": 25,
+    "tp": 16,
+    "tn": 3,
+    "fp": 4,
+    "fn": 2,
+    "accuracy": 0.76,
+    "tpr": 0.8888888888888888,
+    "tnr": 0.42857142857142855,
+    "fpr": 0.5714285714285714,
+    "fnr": 0.1111111111111111
+  },
+  "adjudicatedMetrics": {
+    "n": 25,
+    "tp": 19,
+    "tn": 3,
+    "fp": 1,
+    "fn": 2,
+    "accuracy": 0.88,
+    "tpr": 0.9047619047619048,
+    "tnr": 0.75,
+    "fpr": 0.25,
+    "fnr": 0.09523809523809523
+  }
+}

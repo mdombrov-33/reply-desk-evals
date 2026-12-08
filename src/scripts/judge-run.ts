@@ -18,8 +18,8 @@ type EvaluationRow = {
 
 const phase = process.argv[2] ?? "dev";
 
-if (phase !== "dev") {
-  throw new Error("Only dev evaluation is enabled for now.");
+if (phase !== "dev" && phase !== "test") {
+  throw new Error("Use dev or test");
 }
 
 const dataset = readJson<{
@@ -27,6 +27,7 @@ const dataset = readJson<{
   dev: Case[];
   test: Case[];
 }>("data/experiments/judge-splits.json");
+
 const adjudications = readJson<{
   changes: {
     id: string;
@@ -34,25 +35,28 @@ const adjudications = readJson<{
     to: Verdict;
     reason: string;
   }[];
-}>("data/experiments/dev-adjudications-r1.json");
+}>("data/experiments/dev-adjudications-r1-v2.json");
 
 const corrections = new Map(adjudications.changes.map((c) => [c.id, c]));
 
-const cases = dataset.dev.map((c): Case => {
-  const correction = corrections.get(c.id);
+const cases =
+  phase === "test"
+    ? dataset.test
+    : dataset.dev.map((c): Case => {
+        const correction = corrections.get(c.id);
 
-  if (!correction) return c;
+        if (!correction) return c;
 
-  if (c.human !== correction.from) {
-    throw new Error(`Unexpected label: ${c.id}`);
-  }
+        if (c.human !== correction.from) {
+          throw new Error(`Unexpected label: ${c.id}`);
+        }
 
-  return {
-    ...c,
-    human: correction.to,
-    note: correction.reason,
-  };
-});
+        return {
+          ...c,
+          human: correction.to,
+          note: correction.reason,
+        };
+      });
 
 const judge = loadJudge();
 
@@ -60,6 +64,21 @@ const datasetKey = createHash("sha256")
   .update(JSON.stringify(cases))
   .digest("hex")
   .slice(0, 12);
+
+if (phase === "test") {
+  const lock = readJson<{
+    judgeKey: string;
+    testDatasetKey: string;
+  }>("data/experiments/judge-lock.json");
+
+  if (lock.judgeKey !== judge.key) {
+    throw new Error("Current judge does not match frozen judge");
+  }
+
+  if (lock.testDatasetKey !== datasetKey) {
+    throw new Error("Test dataset has changed since freezing");
+  }
+}
 
 const directory = "data/experiments";
 

@@ -10,6 +10,41 @@ import { Progress } from "@/components/ui/progress";
 
 type Verdict = "pass" | "fail";
 
+const FAILURE_MODES = [
+  {
+    id: "unnecessary-engagement",
+    label: "Unnecessary engagement",
+    description: "Irrelevant offers, details or continued engagement.",
+  },
+  {
+    id: "unsupported-claim",
+    label: "Unsupported claim",
+    description: "Unsupported facts, policies or commitments.",
+  },
+  {
+    id: "context-mismatch",
+    label: "Context mismatch",
+    description: "Misunderstands identity, intent or relationship.",
+  },
+  {
+    id: "not-ready-to-send",
+    label: "Not ready to send",
+    description: "Meta-commentary, framing or role confusion.",
+  },
+  {
+    id: "too-long",
+    label: "Too long",
+    description: "Exceeds 80 words without a valid exception.",
+  },
+  {
+    id: "wrong-language",
+    label: "Wrong language",
+    description: "Violates language-selection requirements.",
+  },
+] as const;
+
+type FailureMode = (typeof FAILURE_MODES)[number]["id"];
+
 type Trace = {
   id: string;
   message: string;
@@ -22,13 +57,14 @@ type Trace = {
   latency_ms: number | null;
   input_tokens: number | null;
   output_tokens: number | null;
+  review_note?: string | null;
 };
 
 type ReviewProgress = {
   total: number;
   done: number;
-  passed: number;
-  failed: number;
+  passed?: number;
+  failed?: number;
 };
 
 type ReviewResponse = {
@@ -47,6 +83,10 @@ const params = new URLSearchParams(window.location.search);
 
 const LABELER = params.get("labeler") ?? "me";
 const PROMPT = params.get("prompt") ?? "v1";
+
+const TAGGING = params.get("mode") === "tag";
+
+const NEXT_ENDPOINT = TAGGING ? "/api/tag/next" : "/api/next";
 
 const query = new URLSearchParams({
   labeler: LABELER,
@@ -73,6 +113,7 @@ export default function App() {
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState("");
+  const [selectedModes, setSelectedModes] = useState<FailureMode[]>([]);
 
   const [progress, setProgress] = useState<ReviewProgress>({
     total: 0,
@@ -82,11 +123,12 @@ export default function App() {
   });
 
   async function loadNext() {
-    const data = await request<ReviewResponse>(`/api/next?${query}`);
+    const data = await request<ReviewResponse>(`${NEXT_ENDPOINT}?${query}`);
 
     setTrace(data.trace);
     setProgress(data.progress);
     setNote("");
+    setSelectedModes([]);
   }
 
   useEffect(() => {
@@ -94,7 +136,7 @@ export default function App() {
 
     Promise.all([
       request<Context>("/api/context"),
-      request<ReviewResponse>(`/api/next?${query}`),
+      request<ReviewResponse>(`${NEXT_ENDPOINT}?${query}`),
     ])
       .then(([contextData, reviewData]) => {
         if (cancelled) return;
@@ -115,8 +157,16 @@ export default function App() {
     };
   }, []);
 
+  function toggleMode(mode: FailureMode) {
+    setSelectedModes((current) =>
+      current.includes(mode)
+        ? current.filter((item) => item !== mode)
+        : [...current, mode],
+    );
+  }
+
   async function submit(verdict: Verdict) {
-    if (!trace || busy) return;
+    if (!trace || busy || TAGGING) return;
 
     if (verdict === "fail" && !note.trim()) {
       setError("Describe what went wrong before marking Fail.");
@@ -149,15 +199,58 @@ export default function App() {
     }
   }
 
+  async function submitTags() {
+    if (!trace || busy || !TAGGING) return;
+
+    if (selectedModes.length === 0) {
+      setError("Select at least one failure mode.");
+      return;
+    }
+
+    setBusy(true);
+    setError("");
+
+    try {
+      await request("/api/tag", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          trace_id: trace.id,
+          labeler: LABELER,
+          prompt: PROMPT,
+          modes: selectedModes,
+        }),
+      });
+
+      await loadNext();
+    } catch (err) {
+      setError(String(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const percentage = progress.total
     ? (progress.done / progress.total) * 100
     : 0;
+
+  const stats = TAGGING
+    ? [
+        { label: "Tagged", value: `${progress.done} / ${progress.total}` },
+        { label: "Remaining", value: progress.total - progress.done },
+        { label: "Total failures", value: progress.total },
+      ]
+    : [
+        { label: "Reviewed", value: `${progress.done} / ${progress.total}` },
+        { label: "Passed", value: progress.passed ?? 0 },
+        { label: "Failed", value: progress.failed ?? 0 },
+      ];
 
   return (
     <main
       className="min-h-screen bg-background text-foreground"
       onKeyDown={(event) => {
-        if (!event.altKey || event.repeat) return;
+        if (TAGGING || !event.altKey || event.repeat) return;
 
         if (event.code === "KeyP") {
           event.preventDefault();
@@ -180,33 +273,21 @@ export default function App() {
             </h1>
 
             <p className="text-sm text-muted-foreground">
-              Human evaluation workspace
+              {TAGGING ? "Axial coding workspace" : "Human evaluation workspace"}
             </p>
           </div>
 
           <div className="flex gap-2">
             <Badge variant="outline">{LABELER}</Badge>
             <Badge variant="secondary">{PROMPT}</Badge>
+            <Badge variant="outline">{TAGGING ? "Tagging" : "Review"}</Badge>
           </div>
         </header>
 
         {/* Statistics */}
 
         <div className="grid grid-cols-3 gap-3">
-          {[
-            {
-              label: "Reviewed",
-              value: `${progress.done} / ${progress.total}`,
-            },
-            {
-              label: "Passed",
-              value: progress.passed,
-            },
-            {
-              label: "Failed",
-              value: progress.failed,
-            },
-          ].map((stat) => (
+          {stats.map((stat) => (
             <Card key={stat.label}>
               <CardContent className="space-y-1">
                 <p className="text-xs text-muted-foreground">{stat.label}</p>
@@ -223,7 +304,7 @@ export default function App() {
 
         <div className="space-y-2">
           <div className="flex justify-between text-xs text-muted-foreground">
-            <span>Review progress</span>
+            <span>{TAGGING ? "Tagging progress" : "Review progress"}</span>
             <span>{percentage.toFixed(0)}%</span>
           </div>
 
@@ -325,46 +406,110 @@ export default function App() {
 
             {/* Human annotation */}
 
-            <div className="space-y-3">
-              <label htmlFor="review-note" className="text-sm font-medium">
-                Review notes
-              </label>
+            {TAGGING ? (
+              <div className="space-y-4">
+                <Card>
+                  <CardContent className="space-y-2">
+                    <h2 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                      Original review note
+                    </h2>
+                    <p className="whitespace-pre-wrap text-sm leading-relaxed">
+                      {trace.review_note || "No review note."}
+                    </p>
+                  </CardContent>
+                </Card>
 
-              <Textarea
-                id="review-note"
-                key={trace.id}
-                autoFocus
-                value={note}
-                onChange={(event) => setNote(event.target.value)}
-                placeholder="What specifically went wrong?"
-                className="min-h-28 resize-y"
-                readOnly={busy}
-              />
+                <div className="space-y-3">
+                  <h2 className="text-sm font-medium">
+                    Select applicable failure modes
+                  </h2>
 
-              <div className="grid grid-cols-2 gap-3">
-                <Button
-                  disabled={busy}
-                  onClick={() => void submit("pass")}
-                  className="bg-emerald-600 text-white hover:bg-emerald-700"
-                >
-                  Pass · Alt+P
-                </Button>
+                  <div className="grid gap-3 md:grid-cols-2">
+                    {FAILURE_MODES.map((mode) => {
+                      const selected = selectedModes.includes(mode.id);
 
-                <Button
-                  variant="destructive"
-                  disabled={busy}
-                  onClick={() => void submit("fail")}
-                >
-                  Fail · Alt+F
-                </Button>
+                      return (
+                        <button
+                          key={mode.id}
+                          type="button"
+                          disabled={busy}
+                          aria-pressed={selected}
+                          onClick={() => toggleMode(mode.id)}
+                          className={`rounded-lg border p-4 text-left transition-colors disabled:opacity-50 ${
+                            selected
+                              ? "border-primary bg-primary/10"
+                              : "border-border hover:bg-muted"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm font-medium">{mode.label}</span>
+                            <span className="text-xs text-muted-foreground">
+                              {selected ? "✓" : "○"}
+                            </span>
+                          </div>
+                          <p className="mt-1 text-xs text-muted-foreground">
+                            {mode.description}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <p className="text-sm text-muted-foreground">
+                    {selectedModes.length} failure modes selected
+                  </p>
+                  <Button
+                    disabled={busy || selectedModes.length === 0}
+                    onClick={() => void submitTags()}
+                  >
+                    {busy ? "Saving..." : "Save & next"}
+                  </Button>
+                </div>
               </div>
+            ) : (
+              <div className="space-y-3">
+                <label htmlFor="review-note" className="text-sm font-medium">
+                  Review notes
+                </label>
 
-              <p className="text-center text-xs text-muted-foreground">
-                {busy
-                  ? "Saving..."
-                  : "Read the trace and record your own judgment."}
-              </p>
-            </div>
+                <Textarea
+                  id="review-note"
+                  key={trace.id}
+                  autoFocus
+                  value={note}
+                  onChange={(event) => setNote(event.target.value)}
+                  placeholder="What specifically went wrong?"
+                  className="min-h-28 resize-y"
+                  readOnly={busy}
+                />
+
+                <div className="grid grid-cols-2 gap-3">
+                  <Button
+                    disabled={busy}
+                    onClick={() => void submit("pass")}
+                    className="bg-emerald-600 text-white hover:bg-emerald-700"
+                  >
+                    Pass · Alt+P
+                  </Button>
+
+                  <Button
+                    variant="destructive"
+                    disabled={busy}
+                    onClick={() => void submit("fail")}
+                  >
+                    Fail · Alt+F
+                  </Button>
+                </div>
+
+                <p className="text-center text-xs text-muted-foreground">
+                  {busy
+                    ? "Saving..."
+                    : "Read the trace and record your own judgment."}
+                </p>
+              </div>
+            )}
           </>
         ) : (
           <Card>
@@ -376,11 +521,14 @@ export default function App() {
                     ? "Could not load traces"
                     : progress.total === 0
                       ? "No traces available"
-                      : "Review complete"}
+                      : TAGGING
+                        ? "Tagging complete"
+                        : "Review complete"}
               </h2>
 
               <p className="mt-2 text-sm text-muted-foreground">
-                {progress.done} of {progress.total} traces reviewed.
+                {progress.done} of {progress.total} traces{" "}
+                {TAGGING ? "tagged" : "reviewed"}.
               </p>
             </CardContent>
           </Card>

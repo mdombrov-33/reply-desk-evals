@@ -2,8 +2,13 @@ import { Hono } from "hono";
 import { z } from "zod";
 import { readFileSync } from "node:fs";
 import { db } from "./lib/db";
+import { migrateEvals } from "./lib/eval-db";
+import { criterionRoutes } from "./routes/criterion";
 
+await migrateEvals();
 const app = new Hono();
+
+app.route("/api/criterion", criterionRoutes);
 
 const FAILURE_MODES = [
   "unnecessary-engagement",

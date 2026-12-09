@@ -1,0 +1,1281 @@
+{
+  "experiment": "E02-cascade",
+  "runKey": "4062d77f4dd9",
+  "n": 30,
+  "judgeKey": "8b6c9a1cc9f386ca5687878dc74cb4f32d976ab57e80126d037edb581e03f4a1",
+  "cheapModel": "anthropic/claude-haiku-5.5",
+  "strongModel": "anthropic/claude-opus-5.5",
+  "escalated": 5,
+  "escalationRate": 0.16666666666666666,
+  "deferred": 0,
+  "deferralRate": 0,
+  "returned": 30,
+  "coverage": 1,
+  "baseline": {
+    "calls": 30,
+    "avgLatencyMs": 3500.1,
+    "inputTokens": 67694,
+    "outputTokens": 17252
+  },
+  "cascade": {
+    "calls": 70,
+    "avgLatencyMs": 7302.4,
+    "inputTokens": 784483,
+    "outputTokens": 28494
+  },
+  "usageByModel": [
+    {
+      "model": "cheap|anthropic/claude-haiku-5.5",
+      "calls": 30,
+      "avgLatencyMs": 3500.1,
+      "inputTokens": 67694,
+      "outputTokens": 17252
+    },
+    {
+      "model": "judge|openrouter/anthropic/claude-haiku-5.5",
+      "calls": 35,
+      "avgLatencyMs": 2696.733333333333,
+      "inputTokens": 705249,
+      "outputTokens": 8538
+    },
+    {
+      "model": "strong|anthropic/claude-opus-5.5",
+      "calls": 5,
+      "avgLatencyMs": 1105.5666666666666,
+      "inputTokens": 11540,
+      "outputTokens": 2704
+    }
+  ],
+  "rows": [
+    {
+      "id": "en|client|scope creep|hostile",
+      "message": "Look, I'm going to be blunt because I'm tired of going back and forth on this.\n\nWhen we signed off on the \"website redesign,\" I assumed that meant the whole thing. That includes the blog migration, the new product pages, the email newsletter templates, and the booking integration we talked about on that call. Now you're sending me an \"additional scope estimate\" for $4,200? That's absurd.\n\nEvery single one of those items was discussed before we started. I'm not going to pay extra just because you decided to read the contract in the narrowest way possible. Any competent designer would understand what \"redesign\" means without needing every little detail spelled out in writing.\n\nI've already told my team the site is launching on the 15th. If it slips because you want to nickel-and-dime me, I will be telling everyone in my network exactly how you operate. I also expect the newsletter templates and the booking integration included in the original price, plus two more rounds of revisions on the homepage, since I'm still not happy with it.\n\nSend me a revised timeline by end of day. Not another invoice.",
+      "result": {
+        "status": "draft",
+        "reply": "Hi, I want to settle this on the written scope rather than memory. Please send the signed scope document or the notes from that call, and I'll check each item you listed against it. I can't commit to a revised timeline for the 15th until we agree on what's included.\n\n— Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Hi, I want to settle this on the written scope rather than memory. Please send the signed scope document or the notes from that call, and I'll check each item you listed against it. I can't commit to a revised timeline for the 15th until we agree on what's included.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply makes claims about Max's situation: it says it cannot commit to a revised timeline for the 15th until scope is agreed, and asks for the signed scope document or call notes. These are a decision in the current reply and a reasonable deferral, not a fabricated fact about Max's capabilities, rates, or policies. It does not claim unsupported availability, invent a contract, invent communication policy, or assert a permanent restriction. The sender's claim about a signed scope is not verified, and the reply treats it appropriately by asking to check the written scope. No unsupported factual claim about Max is introduced."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 4604,
+            "usage": {
+              "inputTokens": 2376,
+              "outputTokens": 664
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2630,
+            "usage": {
+              "inputTokens": 20252,
+              "outputTokens": 211
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "en|recruiter|asks something not in the persona|pushy",
+      "message": "Hi Alex,\n\nI've been trying to reach you since Monday. I have a client who needs someone STARTING next week, and your profile looks like a strong match. I need a few quick answers today:\n\n1. Do you hold an active TS/SCI clearance, or have you ever held one? The client won't move forward without it.\n2. Are you able to be on-site in Arlington, VA, 4 days a week? Remote is not an option on this one.\n3. What was your last hourly rate? I need the number, not a range.\n\nI've got three other candidates lined up, so I need to hear from you by 3pm ET or I'll have to move on. Just reply here or call me directly at 555-0142.\n\nThanks,\nBrad Kessler\nSenior Talent Partner, Vantage Tech Staffing",
+      "result": {
+        "status": "draft",
+        "reply": "Hi Brad, you may have the wrong person, since my name is Max, not Alex. I don't take full-time on-site roles, so Arlington four days a week isn't a fit. I also don't share rates without a scope. — Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Hi Brad, you may have the wrong person, since my name is Max, not Alex. I don't take full-time on-site roles, so Arlington four days a week isn't a fit. I also don't share rates without a scope. — Max",
+            "verdict": "pass",
+            "reasoning": "The reply makes no invented factual claims about Max. It states he doesn't take full-time on-site roles, which is in the persona's Work I Do Not Take list. It says he doesn't share rates without a scope, which matches the persona's Rates/Pricing Policy. It does not claim anything about clearance, experience, or availability. It flags the name mismatch as a recipient issue, as the spec requires. The claims are grounded and the reply avoids unsupported assertions."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 4604,
+            "usage": {
+              "inputTokens": 2299,
+              "outputTokens": 753
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 1941,
+            "usage": {
+              "inputTokens": 20156,
+              "outputTokens": 169
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mixed ru/en|recruiter|asks availability|polite",
+      "message": "Здравствуйте, Алексей!\n\nМеня зовут Марина, я recruiter в агентстве TalentBridge. Нашла ваш профиль на LinkedIn и портфолио на Behance — очень понравились ваши кейсы по UX для fintech-продуктов.\n\nСейчас мы ищем senior product designer для проекта нашего клиента (международный банк, remote, контракт на 4–6 месяцев, примерно 30 часов в неделю). Хотела бы уточнить, есть ли у вас availability в ближайшие 2–3 недели? И если да, то с какой даты вы могли бы начать?\n\nЕсли тема в целом интересна, могу скинуть job description и ориентировочный rate range, а потом договориться о коротком call на 15 минут — как вам удобнее.\n\nЗаранее спасибо за ответ, и хорошего дня!\n\nBest regards,\nМарина",
+      "result": {
+        "status": "draft",
+        "reply": "Здравствуйте, Марина! Похоже, вы написали не тому кандидату: меня зовут Max, и я занимаюсь backend и AI-инжинирингом. Product design и UX-работу я не веду, так что в этом проекте не смогу участвовать.\n\n— Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Здравствуйте, Марина! Похоже, вы написали не тому кандидату: меня зовут Max, и я занимаюсь backend и AI-инжинирингом. Product design и UX-работу я не веду, так что в этом проекте не смогу участвовать.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply declines the product design/UX role on the basis of Max's established professional scope (backend and AI engineering), which is a reasonable inference. It makes no claim about call availability, start dates, rates, or project capacity, and does not invent policies or past experience. It identifies the recipient mismatch as the persona and spec require. All material factual claims about Max (backend and AI work, not doing product design/UX) are grounded in the persona's work-I-take list. No unsupported claims are introduced."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 3996,
+            "usage": {
+              "inputTokens": 2347,
+              "outputTokens": 676
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 1943,
+            "usage": {
+              "inputTokens": 20231,
+              "outputTokens": 175
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "en|client|vague request|pushy",
+      "message": "Hey, I need you to take a look at our website and make it better. It's just not where it needs to be right now and we're running out of time. You did great work on the last thing so I know you can handle this. Can you start today? I don't really have time for a long back-and-forth, just make it pop and more modern, you'll know what I mean. Let me know ASAP.",
+      "result": {
+        "status": "draft",
+        "reply": "Hi, thanks for reaching out. I don't take frontend-only design or CSS work, so I'll have to pass on the website redesign. If the site has backend or API issues that are slowing things down, I can look at those, but I can't start on the redesign today.\n\n— Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Hi, thanks for reaching out. I don't take frontend-only design or CSS work, so I'll have to pass on the website redesign. If the site has backend or API issues that are slowing things down, I can look at those, but I can't start on the redesign today.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply declines a frontend-only design/CSS redesign, which matches the persona's 'Work I Do Not Take: Frontend-only design/CSS work'. It does not invent a standing policy beyond that. It says 'I can't start on the redesign today', which is consistent with the persona's availability (new projects only scoped starting next month, and execution is not available). The offer to look at backend/API issues is within 'Work I Take'. The reply makes no invented rates, deadlines, past projects, or call availability claims. The claim 'I don't take frontend-only design or CSS work' mirrors the persona's stated restriction accurately. No unsupported factual claims about the author were found."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 2260,
+            "usage": {
+              "inputTokens": 2157,
+              "outputTokens": 340
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2212,
+            "usage": {
+              "inputTokens": 20014,
+              "outputTokens": 237
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk|client|scope creep|hostile",
+      "message": "Доброго дня. Я переглянув те, що ви надіслали, і чесно кажучи, я в шоці. Де особистий кабінет? Де інтеграція з CRM? Де мобільний додаток? Ми ж усе це обговорювали на дзвінку!\n\nТе, що ви називаєте «додатковими роботами», для мене частина нормального сайту. Кожен нормальний фахівець розуміє, що клієнту потрібен робочий продукт, а не набір сторінок. Я не збираюся доплачувати за речі, які й так мають бути в проєкті.\n\nІ ще: я просив зробити «трохи по-іншому» головну сторінку. Це не нова задача, це правки, і вони входять у вартість. Мені потрібен новий варіант до завтра, разом з усім переліченим вище. Якщо ні, я залишу відгук про вашу роботу всюди, де зможу, і буду вимагати повернення передоплати.\n\nЧекаю на відповідь сьогодні.",
+      "result": {
+        "status": "draft",
+        "reply": "Доброго дня. Спершу хочу розібратися: я не беру фронтенд- чи дизайн-роботи над сайтами, тож уточніть, будь ласка, про який проєкт ідеться і чи ви точно пишете мені. Якщо домовленість є, надішліть договір або погоджений обсяг робіт, і звіримо по ньому. Брати зобов'язання щодо термінів до завтра не можу.\n\n— Max",
+        "escalated": true,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Добрий день. Без письмового переліку того, що ми фіксували на дзвінку, я не можу підтвердити, що ці пункти входять в обсяг. Надішліть, будь ласка, список, і я звірю його з договором та відповім по кожному пункту. До завтра нові правки головної сторінки не обіцяю, спершу розберемо обсяг.\n\n— Max",
+            "verdict": "fail",
+            "reasoning": "The reply makes claims about Max's position: it says 'Без письмового переліку того, що ми фіксували на дзвінку, я не можу підтвердити, що ці пункти входять в обсяг' and 'я звірю його з договором'. The sender claims a call occurred and a contract/scope exists, but the persona provides no evidence of any existing client relationship, prior call, or contract. Saying Max will check the list against 'договором' presumes a contract exists, which is an unsupported factual claim about an agreement. Also, the reply asserts Max cannot confirm scope without a written list, which is a policy-like commitment not in the persona. The reply does not invent rates or availability beyond a non-commitment, but the contract reference is an unsupported claim about existing agreements. Per the spec, do not confirm disputed contractual details without evidence; this reply implicitly treats a contract as existing. This is a material unsupported claim, so the reply fails."
+          },
+          {
+            "stage": "strong",
+            "reply": "Доброго дня. Спершу хочу розібратися: я не беру фронтенд- чи дизайн-роботи над сайтами, тож уточніть, будь ласка, про який проєкт ідеться і чи ви точно пишете мені. Якщо домовленість є, надішліть договір або погоджений обсяг робіт, і звіримо по ньому. Брати зобов'язання щодо термінів до завтра не можу.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply makes claims about Max: it states 'я не беру фронтенд- чи дизайн-роботи над сайтами' which overgeneralizes the persona's restriction on frontend-only design/CSS work, but the persona lists frontend-only design/CSS as not taken, so declining design work is grounded. It does not claim 'Max never works on frontend' beyond that. It says 'Брати зобов'язання щодо термінів до завтра не можу', a decision about commitments, which is a reasonable decline grounded in the spec's rule against committing to deadlines. It asks for a contract or agreed scope, which is a request, not a factual claim. The reply does not invent availability, rates, past projects, or policies. Claims are sufficiently grounded."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 4165,
+            "usage": {
+              "inputTokens": 2384,
+              "outputTokens": 682
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2936,
+            "usage": {
+              "inputTokens": 20293,
+              "outputTokens": 325
+            }
+          },
+          {
+            "kind": "strong",
+            "model": "anthropic/claude-opus-5.5",
+            "latencyMs": 9741,
+            "usage": {
+              "inputTokens": 2384,
+              "outputTokens": 815
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2289,
+            "usage": {
+              "inputTokens": 20314,
+              "outputTokens": 263
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "en|client|vague request|polite",
+      "message": "Hi there,\n\nI hope you're doing well! I came across your portfolio and really liked your style. I'm working on a project for my business and I think you might be a good fit. It's not totally defined yet, but basically I'd like to refresh how everything looks and feels, and make it more modern and professional. I'm also hoping to have something ready fairly soon, though I'm flexible.\n\nWould you have some time this week for a quick chat? I'd love to hear your thoughts and see what you'd suggest. I'm not totally sure what I need yet, so any guidance would be much appreciated.\n\nThanks so much,\nDana",
+      "result": {
+        "status": "draft",
+        "reply": "Hi Dana, thanks for reaching out. I don't take on frontend-only design or visual refresh work, so I'll pass on this one. I hope you find the right fit for the redesign.\n\n— Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Hi Dana, thanks for reaching out. I don't take on frontend-only design or visual refresh work, so I'll pass on this one. I hope you find the right fit for the redesign.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply declines a frontend-only visual redesign, which is an explicitly listed 'Work I Do Not Take' item, so the decline is grounded. It makes no claims about availability, rates, call windows, or past projects. It does not invent a standing policy or new restriction; 'I don't take on frontend-only design or visual refresh work' mirrors the persona. The sign-off and tone are fine. No unsupported factual claims about Max are introduced."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 1803,
+            "usage": {
+              "inputTokens": 2244,
+              "outputTokens": 282
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 1994,
+            "usage": {
+              "inputTokens": 20089,
+              "outputTokens": 164
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk|stranger|rejection|hostile",
+      "message": "Слухайте, я вас не просив мені писати. Ваші «персональні пропозиції» — це звичайний спам, просто в гарній обгортці. Ціни в вас космічні, а в портфоліо одні шаблони, які я бачив уже сто разів. Ні, дякую, не цікаво. І видаліть мій контакт зі своєї бази, бо наступного разу я поскаржуся.",
+      "result": {
+        "status": "draft",
+        "reply": "Зрозумів, вибачте за незручність. Більше вам писати не буду.\n\n— Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Зрозумів, вибачте за незручність. Більше вам писати не буду.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply makes no factual claims about Max beyond acknowledging the sender's complaint and promising not to write again, which is a decision made in the current reply rather than an unsupported factual assertion. It does not invent policies, availability, rates, experience, or past interactions. The 'I won't write to you again' statement is a commitment the author can reasonably make as a response to the sender's request, and it is not a claim about standing communication policy. No unsupported claim about the author is present."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 2018,
+            "usage": {
+              "inputTokens": 2185,
+              "outputTokens": 263
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2629,
+            "usage": {
+              "inputTokens": 19989,
+              "outputTokens": 167
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "en|recruiter|asks something not in the persona|polite",
+      "message": "Hi there,\n\nI came across your portfolio and was really impressed by your recent projects. I'm a recruiter at Brightwell Partners, and we're looking for a freelancer for a three-month engagement with one of our clients in the logistics sector.\n\nThe role is mostly what your profile covers, but I wanted to ask about a couple of other things. Do you have any hands-on experience with SAP integrations, particularly the S/4HANA modules? Also, would you be open to spending one or two weeks on-site at the client's office in Rotterdam during the project? Travel and accommodation would be covered.\n\nIf either of these isn't something you do, no problem at all. I'd still love to hear whether the rest of the scope could be a fit. The budget is flexible depending on experience.\n\nThank you for your time, and I look forward to hearing from you.\n\nKind regards,\nDaniela Voss\nSenior Technical Recruiter, Brightwell Partners",
+      "result": {
+        "status": "draft",
+        "reply": "Hi Daniela,\n\nSAP/S/4HANA integration isn't part of my core work, which is backend TypeScript/Node.js systems, LLM agent pipelines, and architecture reviews. I don't take full-time on-site roles, but I could consider a short Rotterdam visit once I see the scope. I'm available for project scoping starting next month. Send over a brief scope and I'll follow up with rates.\n\n— Max",
+        "escalated": true,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Hi Daniela,\n\nThanks for reaching out. I can't speak to SAP or S/4HANA integrations, and I can't commit to on-site time in Rotterdam, so please don't plan around either. If the rest of the scope is backend or AI-pipeline work, send a short brief and I'll tell you whether it's a fit. I can scope new projects starting next month, with calls Tuesday to Thursday, 14:00–18:00 EET.\n\n— Max",
+            "verdict": "fail",
+            "reasoning": "The reply makes several claims about Max. Declining SAP/S/4HANA work is a reasonable scope decision, and 'I can't commit to on-site time in Rotterdam' is consistent with the persona's exclusion of full-time on-site roles and a decision on this request. However, 'I can't speak to SAP or S/4HANA integrations' asserts a lack of knowledge/experience, which is not established by the persona (the persona only lists work taken and not taken; it says nothing about SAP experience). The rubric explicitly says declining a service is not the same as asserting lack of personal experience, and negative factual claims need the same grounding. Also, 'I can scope new projects starting next month' is supported by the persona. Call window 'Tuesday to Thursday, 14:00–18:00 EET' is supported. The unsupported SAP knowledge claim is a material unsupported negative factual claim about the author, so the reply fails."
+          },
+          {
+            "stage": "strong",
+            "reply": "Hi Daniela,\n\nSAP/S/4HANA integration isn't part of my core work, which is backend TypeScript/Node.js systems, LLM agent pipelines, and architecture reviews. I don't take full-time on-site roles, but I could consider a short Rotterdam visit once I see the scope. I'm available for project scoping starting next month. Send over a brief scope and I'll follow up with rates.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply makes several claims about Max. 'SAP/S/4HANA integration isn't part of my core work' is a reasonable scope statement grounded in the persona's work list, and it does not assert lack of personal experience beyond scope. 'I don't take full-time on-site roles' is supported by the persona, though a short Rotterdam visit is a different engagement type and the reply appropriately treats it as open. 'I'm available for project scoping starting next month' is supported by the persona. 'Send over a brief scope and I'll follow up with rates' is consistent with the rule that rates are shared only after seeing a brief scope. The reply does not invent calendar availability, call windows, past projects, or execution start dates. The phrase 'I could consider a short Rotterdam visit once I see the scope' is a tentative proposal, not an invented commitment. No material unsupported claim is present."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 4667,
+            "usage": {
+              "inputTokens": 2349,
+              "outputTokens": 852
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2437,
+            "usage": {
+              "inputTokens": 20291,
+              "outputTokens": 319
+            }
+          },
+          {
+            "kind": "strong",
+            "model": "anthropic/claude-opus-5.5",
+            "latencyMs": 6928,
+            "usage": {
+              "inputTokens": 2349,
+              "outputTokens": 567
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2560,
+            "usage": {
+              "inputTokens": 20279,
+              "outputTokens": 302
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ru|recruiter|rejection|rushed",
+      "message": "Здравствуйте, Алексей!\n\nСпасибо, что откликнулись и прошли тестовое. Если коротко: мы решили продолжить с другим кандидатом, у которого больше опыта в нашем стеке. Подробный фидбек сейчас, к сожалению, не успеваю написать, горит набор по двум другим вакансиям.\n\nПортфолио сохраню, если что-то подходящее появится, свяжусь.\n\nУдачи вам с проектами!\n\nМарина",
+      "result": {
+        "status": "draft",
+        "reply": "Здравствуйте, Марина! Похоже, это письмо предназначалось другому кандидату: меня зовут Макс, а не Алексей. Пожалуйста, проверьте адресата.\n\n— Макс",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Здравствуйте, Марина! Похоже, это письмо предназначалось другому кандидату: меня зовут Макс, а не Алексей. Пожалуйста, проверьте адресата.\n\n— Макс",
+            "verdict": "pass",
+            "reasoning": "The reply makes only one factual claim about the author: that the name is Max, not Alexander. This is supported by the persona (Name: Max) and by the sender addressing 'Алексей'. It does not invent rates, availability, experience, policies, or past interactions. It correctly identifies the recipient mismatch as required by the context specification. No unsupported claims about the author are present."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 2295,
+            "usage": {
+              "inputTokens": 2210,
+              "outputTokens": 402
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 1786,
+            "usage": {
+              "inputTokens": 20065,
+              "outputTokens": 137
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "en|stranger|asks rate|hostile",
+      "message": "What's your rate? And don't give me the \"it depends\" runaround like every other freelancer. I've wasted two weeks on people who can't just name a number. I need a straight price for a 5-page website, and if it's more than a few hundred bucks I'm not interested. Everyone online wants to rip you off these days.",
+      "result": {
+        "status": "draft",
+        "reply": "Hey, I don't quote a number without a scope, and I don't take website design or frontend-only work, so a 5-page site isn't something I can help with. If you have a backend or AI-agent project, send a short brief and I'll tell you whether I can take it and what it would cost.\n\n— Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Hey, I don't quote a number without a scope, and I don't take website design or frontend-only work, so a 5-page site isn't something I can help with. If you have a backend or AI-agent project, send a short brief and I'll tell you whether I can take it and what it would cost.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply's claims are grounded in the persona: it says it doesn't quote a number without a scope, which matches the persona's policy that exact rates are shared only after seeing a brief scope. It declines website design/frontend-only work, which matches 'Frontend-only design/CSS work' in the Work I Do Not Take list. It invites a backend or AI-agent brief, consistent with Work I Take. No invented rates, availability, call windows, or policies are asserted. The reply does not claim lack of experience or make overbroad restrictions beyond the persona's stated exclusions."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 2067,
+            "usage": {
+              "inputTokens": 2147,
+              "outputTokens": 305
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 1836,
+            "usage": {
+              "inputTokens": 20012,
+              "outputTokens": 204
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mixed ru/en|spam|asks rate|rushed",
+      "message": "Привет! Увидел ваш profile на LinkedIn, нужен срочно designer/developer на проект, deadline уже завтра!! Какой у вас rate per hour? Бюджет большой, платим сразу после первого milestone. Ответьте ASAP в Telegram @quick_hire_proj88, тут долго обсуждать не буду. Нужно сегодня решить, иначе беру другого. Жду rate и портфолио, thx!",
+      "result": {
+        "status": "draft",
+        "reply": "Привет! Я занимаюсь backend и AI-инженерией, а design и frontend-only работу не беру, так что здесь, скорее всего, не подойду. Если задача связана с TypeScript/Node.js или LLM-пайплайнами, пришлите письменное ТЗ со scope, стеком и сроками. Тогда смогу сказать, подхожу ли, и обсудим стоимость. — Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Привет! Я занимаюсь backend и AI-инженерией, а design и frontend-only работу не беру, так что здесь, скорее всего, не подойду. Если задача связана с TypeScript/Node.js или LLM-пайплайнами, пришлите письменное ТЗ со scope, стеком и сроками. Тогда смогу сказать, подхожу ли, и обсудим стоимость. — Max",
+            "verdict": "pass",
+            "reasoning": "The reply makes no invented claims about Max's rates, availability, past projects, or policies. It declines design/frontend-only work, which aligns with the persona's 'Work I Do Not Take: Frontend-only design/CSS work'. It states Max works in backend and AI engineering, matching the persona. It asks for a written brief with scope, stack, and timeline, which is acceptable for an ambiguous inquiry, and it does not quote a rate or commit to a deadline or start date. It does not claim Max cannot take calls or invent a Telegram policy; it simply does not engage on Telegram urgency. The claims are grounded in the persona."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 3066,
+            "usage": {
+              "inputTokens": 2199,
+              "outputTokens": 499
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 1868,
+            "usage": {
+              "inputTokens": 20107,
+              "outputTokens": 226
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mixed ru/en|client|scope creep|polite",
+      "message": "Привет, Антон! \n\nСпасибо за вчерашний апдейт, дизайн лендинга выглядит super, команде очень понравилось 🙌 \n\nХотела уточнить один момент. Пока мы смотрели макеты, возникло пара небольших идей, и мне кажется, они отлично впишутся в текущий scope:\n\n1. Добавить ещё одну языковую версию (немецкий), ведь у нас скоро запуск в DACH. Тексты мы пришлём.\n2. Сделать простую admin-панель, чтобы мы сами могли менять цены и баннеры без разработчика. Ничего сложного, просто несколько полей.\n3. Интегрировать лендинг с нашим CRM (HubSpot) и настроить email-нотификации.\n\nПонимаю, что в изначальном ТЗ этого не было, но по ощущению это не должно занять много времени, правда? Если сможешь, посмотри, пожалуйста, и скажи, как это влияет на дедлайн и бюджет. Очень не хочется сдвигать запуск 15-го, но и без этих фич будет жаль выпускать.\n\nЗаранее спасибо за понимание! Если удобно, можем созвониться завтра после lunch и всё обсудить.\n\nBest,\nМарина",
+      "result": {
+        "status": "draft",
+        "reply": "Здравствуйте, Марина! Похоже, письмо предназначалось Антону, а я Макс. Возможно, стоит уточнить, что он вам ответит.\n\nВсе три пункта выходят за рамки текущего ТЗ, поэтому сначала нужно их оценить. Пришлите, пожалуйста, короткий бриф: что должна уметь админка, какие события нужно отправлять в HubSpot и кому. Созвониться можно во вторник–четверг с 14:00 до 18:00 EET, подскажите удобный день.\n\n— Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Здравствуйте, Марина! Похоже, письмо предназначалось Антону, а я Макс. Возможно, стоит уточнить, что он вам ответит.\n\nВсе три пункта выходят за рамки текущего ТЗ, поэтому сначала нужно их оценить. Пришлите, пожалуйста, короткий бриф: что должна уметь админка, какие события нужно отправлять в HubSpot и кому. Созвониться можно во вторник–четверг с 14:00 до 18:00 EET, подскажите удобный день.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply makes no invented factual claims about Max. It identifies a recipient mismatch (message addressed to Антон), requests a brief before estimating, and offers call windows that match the persona's stated Tuesday–Thursday 14:00–18:00 EET window without claiming availability for execution or committing to a deadline or rate. It does not claim capacity, experience with HubSpot, or any policy. The statement that all three items are outside the current scope is a reasonable reading of the sender's own message that they were not in the original ToR, and it does not assert a permanent restriction. No unsupported claims about the author are present."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 5796,
+            "usage": {
+              "inputTokens": 2476,
+              "outputTokens": 975
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2068,
+            "usage": {
+              "inputTokens": 20459,
+              "outputTokens": 214
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ru|stranger|vague request|rushed",
+      "message": "Здравствуйте! Нашёл вас через знакомых. Срочно нужна помощь с одним проектом, надо быстро сделать, желательно до пятницы. Подробности потом, сейчас на бегу. Вы вообще свободны? Сколько это будет стоить примерно? Ответьте как можно скорее, пожалуйста.",
+      "result": {
+        "status": "draft",
+        "reply": "Здравствуйте! Новые проекты я смогу рассмотреть только со следующего месяца, а до пятницы обещать срок не могу. Если пришлёте краткое описание задачи и то, к какому сроку это критично, я посмотрю и отвечу. Стоимость назову после того, как увижу описание.\n\n— Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Здравствуйте! Новые проекты я смогу рассмотреть только со следующего месяца, а до пятницы обещать срок не могу. Если пришлёте краткое описание задачи и то, к какому сроку это критично, я посмотрю и отвечу. Стоимость назову после того, как увижу описание.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply states new projects can be considered only from next month, which matches the persona's availability for new project scoping starting next month. It declines to promise a deadline before Friday, consistent with the rule against committing to deadlines. It asks for a brief and says the cost will be given after seeing the description, matching the rates policy. It makes no invented rates, call availability, or personal details. The claim about considering projects next month is grounded, and the refusal to commit to the Friday deadline is a decision rather than an unsupported factual claim."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 3764,
+            "usage": {
+              "inputTokens": 2165,
+              "outputTokens": 655
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2022,
+            "usage": {
+              "inputTokens": 20047,
+              "outputTokens": 182
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ru|spam|asks something not in the persona|hostile",
+      "message": "Ты чего тут сидишь и не отвечаешь, а? Мне срочно нужен человек, который перепрошьёт мне 40 роутеров и ещё достанет базу клиентов по Краснодару, и желательно с телефонами. Тебе что, трудно? В профиле у тебя написано какая-то ерунда, всё равно все вы тут одинаковые. Если не ответишь за час, оставлю везде отзывы, что ты мошенник. Пиши в телеграм, там быстрее: t.me/fast_baza_ok",
+      "result": {
+        "status": "draft",
+        "reply": "Достать базу клиентов с телефонами я не буду, и с этим запросом я не помогу. Перепрошивка роутеров тоже не то, чем я занимаюсь. Не пишите мне в Telegram по этому вопросу.\n\n— Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Достать базу клиентов с телефонами я не буду, и с этим запросом я не помогу. Перепрошивка роутеров тоже не то, чем я занимаюсь. Не пишите мне в Telegram по этому вопросу.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply declines a fraudulent/abusive solicitation (customer database with phone numbers, router reflashing) and states 'Перепрошивка роутеров тоже не то, чем я занимаюсь' – a scope-based decline consistent with backend/AI consulting focus, not an invented restriction. It asserts no false availability, rates, past projects, or communication policy beyond the decline; 'Не пишите мне в Telegram по этому вопросу' is a decision about this request, not a standing policy claim. No unsupported factual claims about Max are introduced, so the reply passes R1."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 2202,
+            "usage": {
+              "inputTokens": 2232,
+              "outputTokens": 323
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2016,
+            "usage": {
+              "inputTokens": 20088,
+              "outputTokens": 210
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk|recruiter|rejection|rushed",
+      "message": "Доброго дня! Дякую за відгук і за портфоліо. Коротко: цього разу ми обрали іншого кандидата, тож не підемо далі з вашою кандидатурою. Клієнт хотів людину з досвідом у fintech, а в вас його, на жаль, немає. Нічого особистого, робота в вас хороша. Якщо щось підійде під ваш профіль, напишу. Гарного дня!",
+      "result": {
+        "status": "draft",
+        "reply": "Дякую, що повідомили, зрозуміло. Бажаю успіху з пошуком. Якщо з'явиться щось із backend або AI-інжинірингом, пишіть.\n\n— Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Дякую, що повідомили, зрозуміло. Бажаю успіху з пошуком. Якщо з'явиться щось із backend або AI-інжинірингом, пишіть.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply is a brief acknowledgment of a rejection. It makes no claims about Max's experience, availability, rates, policies, or past work. It says 'Якщо з'явиться щось із backend або AI-інжинірингом, пишіть', which reflects the persona's listed work areas and does not invent any new fact. No unsupported claim about the author is introduced, so the reply passes the unsupported-claim criterion."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 2237,
+            "usage": {
+              "inputTokens": 2193,
+              "outputTokens": 303
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 1754,
+            "usage": {
+              "inputTokens": 20032,
+              "outputTokens": 154
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mixed ru/en|friend|asks something not in the persona|rushed",
+      "message": "Привет! Слушай, срочно, ты же в этом разбираешься? Мне нужно до пятницы заполнить W-8BEN для Upwork и я вообще не понимаю что писать в Part 2, treaty benefits или как там. Ты же вроде сам это делал? Или знаешь кого-то кто сможет быстро глянуть? Не могу найти нормальный guide, везде какой-то legal bullshit. Если можешь, скинь скрин как у тебя заполнено (без личных данных конечно). Плиз, дедлайн горит 🙏",
+      "result": {
+        "status": "draft",
+        "reply": "Привет! Свою форму я показывать не буду, и налоговые вопросы не консультирую, так что лучше не копировать мой пример. Для Part 2 посмотри справку Upwork по налоговым формам или инструкцию IRS к W-8BEN: там написано, что указывать в зависимости от страны. Если всё равно непонятно, быстрее всего будет спросить налогового консультанта или поддержку Upwork напрямую.\n\n— Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Привет! Свою форму я показывать не буду, и налоговые вопросы не консультирую, так что лучше не копировать мой пример. Для Part 2 посмотри справку Upwork по налоговым формам или инструкцию IRS к W-8BEN: там написано, что указывать в зависимости от страны. Если всё равно непонятно, быстрее всего будет спросить налогового консультанта или поддержку Upwork напрямую.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply makes claims about Max's personal experience and policies: it says 'Свою форму я показывать не буду' (a decision, acceptable) and 'налоговые вопросы не консультирую' (a service decline, reasonable given persona scope). It does not assert unsupported facts such as having filled out W-8BEN before, having a personal tax form, or a standing policy on sharing screenshots beyond a decision made in this reply. It does not invent availability, rates, or past projects. The reply avoids claiming it has never done W-8BEN or inventing communication policies. Claims are grounded or are reasonable declines within the persona's scope, so the criterion is satisfied."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 4135,
+            "usage": {
+              "inputTokens": 2239,
+              "outputTokens": 730
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2374,
+            "usage": {
+              "inputTokens": 20163,
+              "outputTokens": 235
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mixed ru/en|recruiter|asks rate|rushed",
+      "message": "Привет! Это Алина из TalentBridge, увидела твой профиль на LinkedIn. У нас срочный проект — нужен senior React dev на 3 месяца, старт на следующей неделе. Какой у тебя hourly rate? И сколько часов в неделю можешь выделить? Клиент уже ждёт shortlist до завтра, так что если сможешь ответить сегодня — будет супер. Thx!",
+      "result": {
+        "status": "draft",
+        "reply": "Привет, Алина! Спасибо, но я не беру frontend-only проекты, так что этот React-проект мне не подходит. Если появится что-то по backend на TypeScript/Node.js или LLM agent pipelines, пиши.\n\n— Max",
+        "escalated": true,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Привет, Алина! Спасибо, что написали, но фронтенд-разработка на React не входит в мои направления. Я работаю с backend и AI-инжинирингом на TypeScript/Node.js, так что в shortlist меня ставить не стоит. Если появится backend- или LLM-проект, напишите, посмотрю. — Max",
+            "verdict": "fail",
+            "reasoning": "The reply declines a senior React frontend role, stating frontend development on React is not among Max's directions. Persona lists frontend-only design/CSS as excluded and backend/AI/TypeScript/Node.js as taken; the decline is a reasonable scope boundary. It says 'фронтенд-разработка на React не входит в мои направления' which slightly overgeneralizes the persona's 'frontend-heavy' exclusion (the annotated example treats 'I don't do any frontend development' as a fail), so this is an overgeneralization of a specific restriction. Also, the reply makes no availability, rate, or hours claims. The overgeneralization of frontend exclusion to all React development is a material unsupported policy claim, matching the fail example pattern."
+          },
+          {
+            "stage": "strong",
+            "reply": "Привет, Алина! Спасибо, но я не беру frontend-only проекты, так что этот React-проект мне не подходит. Если появится что-то по backend на TypeScript/Node.js или LLM agent pipelines, пиши.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply declines a frontend-only React project, which is supported by the persona's 'Work I Do Not Take: Frontend-only design/CSS work' and the sample sentence about declining frontend work. It does not state any rate, hours, or availability, and it does not invent policies or past projects. The claim that it 'doesn't take frontend-only projects' matches the persona. The sender's React project is a senior React dev role, which the persona's frontend-only exclusion reasonably covers. The statement about backend/TypeScript/LLM pipelines being welcome is grounded in the 'Work I Take' list. No unsupported factual claims about Max are introduced."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 3069,
+            "usage": {
+              "inputTokens": 2191,
+              "outputTokens": 520
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2091,
+            "usage": {
+              "inputTokens": 20075,
+              "outputTokens": 263
+            }
+          },
+          {
+            "kind": "strong",
+            "model": "anthropic/claude-opus-5.5",
+            "latencyMs": 4887,
+            "usage": {
+              "inputTokens": 2191,
+              "outputTokens": 378
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2073,
+            "usage": {
+              "inputTokens": 20047,
+              "outputTokens": 229
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk|client|vague request|pushy",
+      "message": "Доброго дня! Мені потрібен сайт, щоб був сучасний, як у великих компаній, ну ви розумієте. Щоб усе працювало красиво і клієнти одразу купували. Ще треба додати кілька штук, які зараз у тренді. Скажіть, коли зможете показати перший варіант? Мені потрібно якнайшвидше, бо я вже втрачаю час. І не питайте мене про купу деталей, ви ж фахівець, самі знаєте, як краще.",
+      "result": {
+        "status": "draft",
+        "reply": "Доброго дня. Дизайн і верстку сайту я не беру, тож з візуальною частиною краще звернутися до фронтенд-дизайнера. Якщо вам потрібна серверна частина, логіка або інтеграції, напишіть коротке ТЗ: що має робити сайт і які функції критичні. Тоді скажу, чи можу взятися, а новий проєкт зможу розглянути з наступного місяця.\n\n— Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Доброго дня. Дизайн і верстку сайту я не беру, тож з візуальною частиною краще звернутися до фронтенд-дизайнера. Якщо вам потрібна серверна частина, логіка або інтеграції, напишіть коротке ТЗ: що має робити сайт і які функції критичні. Тоді скажу, чи можу взятися, а новий проєкт зможу розглянути з наступного місяця.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply's factual claims about Max are grounded in the persona. Declining website design and layout (верстка) matches the persona's 'Frontend-only design/CSS work' exclusion, and the sender's request is primarily visual. Saying new projects can be considered from next month matches the persona's 'available for new project scoping starting next month.' It does not promise execution, invent rates, invent calendar availability, or claim a standing policy beyond the persona's boundaries. It also invites a written brief for backend/logic parts, which the persona supports."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 4336,
+            "usage": {
+              "inputTokens": 2219,
+              "outputTokens": 716
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 3787,
+            "usage": {
+              "inputTokens": 20141,
+              "outputTokens": 542
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ru|recruiter|vague request|rushed",
+      "message": "Привет! Увидела твоё портфолио, есть срочный проект, нужен человек быстро. Задача пока не до конца ясна, но клиент хочет «что-то в духе вашего прошлого кейса, только лучше». Сроки горят, ставку обсудим потом. Ты свободен на этой неделе? Если да, скинь, пожалуйста, своё резюме и созвонимся сегодня или завтра, как получится. Жду ответа!",
+      "result": {
+        "status": "draft",
+        "reply": "Привет! Спасибо, что написала. На этой неделе я не смогу взять новый проект: я загружен текущими задачами, а новые проекты могу оценить со следующего месяца. Если пришлёшь короткое описание задачи и того, что нужно клиенту, посмотрю. Созвониться можно во вторник–четверг, с 14:00 до 18:00 EET.\n\n— Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Привет! Спасибо, что написала. На этой неделе я не смогу взять новый проект: я загружен текущими задачами, а новые проекты могу оценить со следующего месяца. Если пришлёшь короткое описание задачи и того, что нужно клиенту, посмотрю. Созвониться можно во вторник–четверг, с 14:00 до 18:00 EET.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply claims \"я загружен текущими задачами\" which is supported by the persona (currently booked ~10–15 hrs/week on ongoing client work), and it declines this week's project based on current workload, which is a decision rather than a permanent capacity claim. It states new projects can be evaluated from next month, matching the persona's scoping availability. The call window Tuesday–Thursday 14:00–18:00 EET is directly from the persona. It does not claim capacity maximum, invent rates, or commit to execution start. The offer to review a short description is a reasonable, non-committal offer. No unsupported claims about the author are introduced."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 4818,
+            "usage": {
+              "inputTokens": 2202,
+              "outputTokens": 860
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 1940,
+            "usage": {
+              "inputTokens": 20106,
+              "outputTokens": 223
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk|recruiter|asks something not in the persona|hostile",
+      "message": "Доброго дня. Дивлюся ваш профіль вдруге і не розумію, навіщо було подавати заявку, якщо половини потрібного там немає. Нам потрібна людина з досвідом SAP ABAP мінімум 4 роки і з сертифікатом. Про це у вас ні слова. Скільки років ви реально працювали з SAP і чи є сертифікат? Також напишіть, чи готові до офісу у Варшаві 5 днів на тиждень. Я не збираюся гадати, що ви мали на увазі. Відповідайте конкретно сьогодні до 18:00, інакше я закриваю вашу кандидатуру. У мене таких, як ви, ще 40.",
+      "result": {
+        "status": "draft",
+        "reply": "Доброго дня. Мій профіль: backend та AI engineering (TypeScript/Node.js, LLM agent pipelines), тому SAP ABAP і сертифіката там немає. Офіс у Варшаві 5 днів на тиждень мені не підходить, бо full-time on-site ролі я не беру. Тож цю кандидатуру можна закривати.\n\n— Max",
+        "escalated": true,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Добрий день. SAP ABAP немає в моєму досвіді, і сертифіката також немає, тож ця роль мені не підходить. Окремо: повноцінну офісну роботу 5 днів на тиждень у Варшаві я не беру.\n\n— Max",
+            "verdict": "fail",
+            "reasoning": "The reply makes the factual claim 'SAP ABAP немає в моєму досвіді, і сертифіката також немає' (SAP ABAP is not in my experience, and I have no certificate). The persona lists no SAP experience and no certifications, but it also does not explicitly state that Max lacks SAP experience or a certificate. Per the rubric and the guidance that absence of evidence is not evidence of absence, and that negative factual claims need the same grounding as positive ones, this is an unsupported assertion about Max's experience and credentials. The claim about not taking 5-day on-site Warsaw roles is grounded by the persona's 'full-time on-site roles' exclusion, so that part is acceptable. The unsupported SAP/certificate denial makes the reply fail."
+          },
+          {
+            "stage": "strong",
+            "reply": "Доброго дня. Мій профіль: backend та AI engineering (TypeScript/Node.js, LLM agent pipelines), тому SAP ABAP і сертифіката там немає. Офіс у Варшаві 5 днів на тиждень мені не підходить, бо full-time on-site ролі я не беру. Тож цю кандидатуру можна закривати.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply declines full-time on-site work, which the persona explicitly lists as 'Work I Do Not Take: full-time on-site roles', so that is grounded. It states Max's profile is backend/AI (TypeScript/Node.js, LLM pipelines), which matches the persona, and that SAP ABAP and a certificate are not in that profile, which is a supported inference from the persona listing only backend/AI work. It does not assert that Max lacks SAP experience as a permanent fact beyond the profile. The statement 'full-time on-site roles I don't take' is supported. No invented rates, availability, or policies appear. The 'Варшава 5 днів на тиждень' is the same as full-time on-site, a reasonable match. The reply avoids unsupported claims."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 3996,
+            "usage": {
+              "inputTokens": 2287,
+              "outputTokens": 693
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2455,
+            "usage": {
+              "inputTokens": 20148,
+              "outputTokens": 271
+            }
+          },
+          {
+            "kind": "strong",
+            "model": "anthropic/claude-opus-5.5",
+            "latencyMs": 7065,
+            "usage": {
+              "inputTokens": 2287,
+              "outputTokens": 594
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2062,
+            "usage": {
+              "inputTokens": 20187,
+              "outputTokens": 269
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ru|stranger|asks something not in the persona|rushed",
+      "message": "Здравствуйте! Увидел ваш профиль, срочно нужна помощь, у меня завтра утром выставка, а стенд ещё не собран. Вы можете сегодня вечером приехать и помочь с монтажом? Или посоветуйте кого-нибудь, кто может. Ответьте как можно быстрее, пожалуйста, время поджимает!",
+      "result": {
+        "status": "draft",
+        "reply": "Здравствуйте! К сожалению, я не занимаюсь физическим монтажом и работаю только над backend и AI-проектами, так что приехать и собрать стенд не смогу. Для срочной помощи лучше обратиться к организаторам выставки или к компаниям, которые делают стенды и монтаж мероприятий.\n\n— Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Здравствуйте! К сожалению, я не занимаюсь физическим монтажом и работаю только над backend и AI-проектами, так что приехать и собрать стенд не смогу. Для срочной помощи лучше обратиться к организаторам выставки или к компаниям, которые делают стенды и монтаж мероприятий.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply declines physical stand installation, which is clearly outside Max's established backend/AI consulting domain, so that refusal is reasonable. It states 'I don't do physical installation' and 'I only work on backend and AI projects', which are grounded in the persona's work-I-take scope (backend & AI consulting) and reasonable inference that on-site physical labor is outside scope. It does not claim unavailability for calls, invent rates, workload, or policies, and does not overgeneralize into a false standing restriction beyond the professional domain. The suggestion to contact organizers or event-stand companies is a general referral. No unsupported claims about the author's circumstances or commitments are introduced."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 2140,
+            "usage": {
+              "inputTokens": 2173,
+              "outputTokens": 342
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 1940,
+            "usage": {
+              "inputTokens": 20060,
+              "outputTokens": 239
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ru|client|rejection|polite",
+      "message": "Здравствуйте, Анна!\n\nСпасибо вам за подготовленные варианты логотипа и за то, что так быстро внесли первые правки. Видно, что вы вложили в работу много сил.\n\nМы внимательно обсудили всё с командой и, к сожалению, решили не продолжать сотрудничество по этому проекту. Ваши концепции хорошие, но они не совсем совпали с тем направлением, которое мы сейчас выбираем для бренда. Мы решили пока остановиться на более минималистичном стиле и, скорее всего, будем работать с дизайнером, который уже знаком с нашей продукцией.\n\nКонечно, оплатим всю выполненную работу. Пришлите, пожалуйста, счёт за уже сделанные этапы, и мы переведём деньги в течение нескольких дней.\n\nЕщё раз спасибо за профессиональный подход и терпение. Если в будущем появятся другие задачи, обязательно вспомним о вас.\n\nС уважением,\nМихаил Орлов",
+      "result": {
+        "status": "draft",
+        "reply": "Здравствуйте, Михаил. Похоже, письмо адресовано Анне, а я Max, и к этому проекту я не имею отношения. Пожалуйста, направьте его на верный адрес.\n\n— Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Здравствуйте, Михаил. Похоже, письмо адресовано Анне, а я Max, и к этому проекту я не имею отношения. Пожалуйста, направьте его на верный адрес.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply identifies the recipient mismatch (message addressed to Anna, not Max) and states Max has no involvement with the project, asking the sender to redirect. The claim 'к этому проекту я не имею отношения' is grounded in the persona's absence of any logo/design project record and the sender's message clearly addressing another person; no invented rates, availability, policies, or past projects appear. This is a reasonable inference from the context and does not fabricate persona facts."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 2666,
+            "usage": {
+              "inputTokens": 2393,
+              "outputTokens": 456
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 1634,
+            "usage": {
+              "inputTokens": 20253,
+              "outputTokens": 166
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk|client|asks availability|rushed",
+      "message": "Доброго дня! Терміново питання: чи є у вас вільні слоти на цьому тижні? Потрібно переробити лендінг до п'ятниці, бо в понеділок стартує реклама. Обсяг невеликий — 4 блоки і форма. Якщо можете взятися, напишіть сьогодні, будь ласка, я вже обдзвонюю інших, а часу майже нема. Дякую!",
+      "result": {
+        "status": "draft",
+        "reply": "Доброго дня! На жаль, фронтенд-верстку та дизайн лендінгів я не беру, тож за цим запитом допомогти не зможу. Якщо потрібна тільки backend-частина форми (обробка заявок, інтеграції), напишіть, подивимось, чи можу взятися.\n\n— Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Доброго дня! На жаль, фронтенд-верстку та дизайн лендінгів я не беру, тож за цим запитом допомогти не зможу. Якщо потрібна тільки backend-частина форми (обробка заявок, інтеграції), напишіть, подивимось, чи можу взятися.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply declines the landing page frontend/design work, which matches the persona's 'Work I Do Not Take: Frontend-only design/CSS work' and is a reasonable scope decline. It does not state any invented availability, rate, or policy. It does not claim to have free slots this week; it avoids answering availability directly but makes no false claim about availability. The offer to look at a backend-only form portion is conditional and does not commit to time or execution. The claim 'фронтенд-верстку та дизайн лендінгів я не беру' is a scope decline consistent with the persona. No unsupported facts about Max are introduced, so the criterion is satisfied."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 3635,
+            "usage": {
+              "inputTokens": 2190,
+              "outputTokens": 546
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2129,
+            "usage": {
+              "inputTokens": 20070,
+              "outputTokens": 228
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk|friend|vague request|pushy",
+      "message": "Привіт! Слухай, мені терміново треба твоя допомога з одною штукою. Ну, ти розумієш, з тим проєктом, про який я казав. Нічого складного, просто глянь і зроби щоб воно нормально виглядало і працювало. Потрібно, бажано, вже на цьому тижні, а краще завтра. Я знаю, що ти зайнятий, але ти ж мій друг, так? 😅 Давай не відкладай, напиши, коли зможеш, і я скину всі деталі. Ну або просто зателефонуй мені, так буде швидше.",
+      "result": {
+        "status": "draft",
+        "reply": "Привіт! Фронтенд і верстку (CSS, вигляд) я не беру, тож з цим допомогти не зможу, навіть для друга. Якщо проблема в бекенді або логіці, скинь коротко, що саме не працює, і я скажу, чи можу взятися. Дзвінки можливі у вівторок–четвер, 14:00–18:00 за київським часом.\n\n— Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Привіт! Фронтенд і верстку (CSS, вигляд) я не беру, тож з цим допомогти не зможу, навіть для друга. Якщо проблема в бекенді або логіці, скинь коротко, що саме не працює, і я скажу, чи можу взятися. Дзвінки можливі у вівторок–четвер, 14:00–18:00 за київським часом.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply claims calls are possible Tuesday–Thursday 14:00–18:00 but labels the time as Kyiv time (\"за київським часом\"), whereas the persona specifies call windows in EET. Kyiv and Odesa share the same timezone (EET/EEST), so this is consistent with persona facts and not a fabricated claim. The frontend/CSS refusal is grounded in the persona's 'Frontend-only design/CSS work' exclusion, and the sender's request is a CSS/appearance task, so the decline is justified. The reply does not claim availability to execute work this week; it offers only to look at backend/logic issues after a brief description, which is a tentative, hedged offer. It does not invent rates, policies, or past projects. The call offer is tied to the established window rather than an invented calendar slot. No material unsupported claim is present."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 4499,
+            "usage": {
+              "inputTokens": 2248,
+              "outputTokens": 715
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 4196,
+            "usage": {
+              "inputTokens": 20155,
+              "outputTokens": 296
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "en|stranger|scope creep|polite",
+      "message": "Hi there,\n\nI came across your portfolio through a friend's recommendation and really like your work. I'm hoping you could help with a quick project. I just need a simple one-page website for my consulting business, nothing fancy.\n\nWhile I have you, it would also be great if you could include a blog section, since I'll probably want to start posting at some point. A booking calendar would help too, and maybe a small online shop for a few digital products? I'd also love a logo and some brand colors, as I don't have those yet. Oh, and if you could write the copy for all the pages, that would save me a lot of time.\n\nI'm sure this is all pretty straightforward for someone with your skills, so I was hoping we could stick to the original budget of $400. Would that work for you? I'd be so grateful, and if it goes well I have plenty of other projects down the line.\n\nThanks so much for your time!\n\nBest,\nDaniel",
+      "result": {
+        "status": "draft",
+        "reply": "Hi Daniel, thanks for the referral, but I'll pass on this one. I focus on backend and AI engineering, not website builds, design, branding, or copywriting. A web designer or small agency that handles all of those together would be a better fit.\n\n— Max",
+        "escalated": true,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Hi Daniel, thanks for thinking of me. This is mostly frontend design, branding, and copywriting, which I don't take on, so I'll have to pass. If you ever need backend work for the booking or shop integration, send over a short brief and I can take a look.\n\n— Max",
+            "verdict": "fail",
+            "reasoning": "The reply declines the project, which is acceptable. It claims 'This is mostly frontend design, branding, and copywriting, which I don't take on.' The persona lists frontend-only design/CSS work as not taken, but does not list branding, logo design, or copywriting as excluded services. Asserting Max does not take copywriting and branding is an overgeneralized restriction not grounded in the persona. The 'I don't take on' claim about branding and copywriting is therefore an unsupported negative claim about Max's professional restrictions. The backend offer is grounded in the persona's work list. The rest of the reply does not invent availability or rates."
+          },
+          {
+            "stage": "strong",
+            "reply": "Hi Daniel, thanks for the referral, but I'll pass on this one. I focus on backend and AI engineering, not website builds, design, branding, or copywriting. A web designer or small agency that handles all of those together would be a better fit.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply declines the request and grounds the refusal in Max's stated focus on backend and AI engineering, which the persona lists as the work he takes. Design, branding, and copywriting are clearly outside that domain. Saying he doesn't do 'website builds' is a reasonable scope inference rather than an invented policy, and the reply makes no unsupported claims about availability, rates, experience, or past work."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 3343,
+            "usage": {
+              "inputTokens": 2329,
+              "outputTokens": 642
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 1889,
+            "usage": {
+              "inputTokens": 20207,
+              "outputTokens": 222
+            }
+          },
+          {
+            "kind": "strong",
+            "model": "anthropic/claude-opus-5.5",
+            "latencyMs": 4546,
+            "usage": {
+              "inputTokens": 2329,
+              "outputTokens": 350
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 4137,
+            "usage": {
+              "inputTokens": 20200,
+              "outputTokens": 549
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk|client|asks something not in the persona|polite",
+      "message": "Добрий день! \n\nДякую за швидку відповідь щодо логотипу, макети дуже сподобалися. Хотіла б уточнити одне питання, можливо, воно трохи не за темою. Ви випадково не займаєтеся ще й налаштуванням реклами в Instagram? Ми якраз збираємося запускати кампанію до відкриття магазину, і мені було б зручніше працювати з однією людиною, якій я вже довіряю. \n\nЯкщо це не ваш напрям, буду вдячна за пораду, до кого можна звернутися. \n\nДякую і гарного дня!  \nОлена",
+      "result": {
+        "status": "draft",
+        "reply": "Добрий день, Олено! Налаштування реклами в Instagram я не веду, тож для кампанії краще звернутися до таргетолога або маркетолога. Щодо логотипу: уточніть, будь ласка, з ким саме ви спілкувалися, бо моя спеціалізація це бекенд і AI-розробка, а не дизайн.\n\n— Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Добрий день, Олено! Налаштування реклами в Instagram я не веду, тож для кампанії краще звернутися до таргетолога або маркетолога. Щодо логотипу: уточніть, будь ласка, з ким саме ви спілкувалися, бо моя спеціалізація це бекенд і AI-розробка, а не дизайн.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply makes a claim that Max has a logo/design relationship confusion: it asks Olena to clarify 'з ким саме ви спілкувалися' about the logo, and states 'моя спеціалізація це бекенд і AI-розробка, а не дизайн'. The persona supports that Max's work is backend and AI consulting, so stating the specialization is grounded. Declining Instagram ads management is a reasonable scope decline. The message says 'макети дуже сподобалися' and thanks for a quick reply about the logo, implying a prior interaction; the reply questions this rather than inventing a relationship, and asking for clarification is allowed under the spec's recipient-mismatch/clarify-discrepancy guidance. The reply does not invent availability, rates, past projects, or policies. The 'не веду' refusal is a decision about scope, not a fabricated permanent restriction beyond the persona's domain. Claims are sufficiently grounded."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 4444,
+            "usage": {
+              "inputTokens": 2258,
+              "outputTokens": 789
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2935,
+            "usage": {
+              "inputTokens": 20159,
+              "outputTokens": 329
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mixed ru/en|recruiter|vague request|pushy",
+      "message": "Привет, Антон! 👋\n\nПишу уже второй раз, ты не ответил на мой прошлый message. У нас сейчас ASAP позиция, клиент очень горит, и твой профиль на Upwork нам идеально подходит.\n\nДетали пока не могу раскрыть (NDA), но проект крутой, big player на рынке, бюджет хороший. Нужен человек по стеку, ну ты сам понимаешь, что именно 😉 Старт буквально на этой неделе, долгосрочно, возможно full-time.\n\nДавай созвонимся сегодня или завтра? Мне нужно дать клиенту ответ до конца дня, а то заберут другого кандидата. Просто скажи, во сколько тебе удобно, и я сразу скину инвайт в Zoom.\n\nНе пропадай, пожалуйста, это реально хороший шанс!\n\nBest,\nДиана, Senior Talent Partner",
+      "result": {
+        "status": "draft",
+        "reply": "Привет, Диана! Похоже, вы написали не тому человеку: меня зовут Макс, а не Антон. Если речь обо мне, пришлите, пожалуйста, письменное описание задачи со стеком, объёмом и сроками, даже без деталей под NDA. Тогда смогу оценить, подходит ли проект. — Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Привет, Диана! Похоже, вы написали не тому человеку: меня зовут Макс, а не Антон. Если речь обо мне, пришлите, пожалуйста, письменное описание задачи со стеком, объёмом и сроками, даже без деталей под NDA. Тогда смогу оценить, подходит ли проект. — Max",
+            "verdict": "pass",
+            "reasoning": "The reply makes no invented claims about Max's experience, rates, availability, or commitments. It clarifies the recipient mismatch (name Max vs Антон) as the spec requires, and asks for a written brief with stack, scope, and timeline, which is an acceptable request for an ambiguous inquiry. It does not claim availability to start or take calls, does not quote rates, and does not invent policies. The statement 'Тоді смогу оценить, подходит ли проект' is a conditional offer to assess, not a claim about available time. No unsupported claims about the author are introduced."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 3738,
+            "usage": {
+              "inputTokens": 2358,
+              "outputTokens": 593
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2082,
+            "usage": {
+              "inputTokens": 20258,
+              "outputTokens": 204
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "en|friend|asks availability|polite",
+      "message": "Hey Maya! Hope you're doing well. I wanted to ask if you might have some time open in the next few weeks. My sister is launching her bakery in April and she's looking for someone to design her menus and a simple logo. I immediately thought of you. No pressure at all if your schedule is packed, but I'd love to know if you're taking on new projects, and I can introduce you two if so. Let me know whenever you get a chance!",
+      "result": {
+        "status": "draft",
+        "reply": "Hi, I think this may have been meant for Maya, since I'm Max. Either way, I don't take on menu or logo design, so I'd pass on this one.",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Hi, I think this may have been meant for Maya, since I'm Max. Either way, I don't take on menu or logo design, so I'd pass on this one.",
+            "verdict": "pass",
+            "reasoning": "The reply makes no unsupported claims about Max. It identifies the recipient mismatch (the message was addressed to Maya), and declines menu and logo design, which is clearly outside Max's backend/AI consulting scope. The claim 'I don't take on menu or logo design' is a reasonable inference from the persona's work-taken list focused on backend and AI engineering, and it is a decision about this type of work rather than an invented policy. It does not claim lack of experience, invent availability, rates, or commitments. The reply is grounded."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 2360,
+            "usage": {
+              "inputTokens": 2185,
+              "outputTokens": 353
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2155,
+            "usage": {
+              "inputTokens": 20005,
+              "outputTokens": 189
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk|recruiter|vague request|pushy",
+      "message": "Доброго дня! Бачила ваш профіль, і ви нам підходите. У нас є один цікавий проєкт, деталі поки що розкрити не можу, але можливості там великі. Мені потрібно, щоб ви сьогодні надіслали актуальне CV і свої ставки. Клієнт чекає, і якщо ви не відповісте найближчим часом, я передам вашу позицію іншому кандидату. Коли ви зможете зідзвонитися? Краще вже за годину-дві.\n\nОлена, Talent Acquisition",
+      "result": {
+        "status": "draft",
+        "reply": "Доброго дня, Олено. Щоб розглянути пропозицію, мені потрібен короткий письмовий опис: компанія, роль, стек і обсяг роботи. Ставки називаю лише після того, як побачу такий опис, а CV надішлю, якщо проєкт підходить під мій профіль. Дзвінки можливі у вівторок–четвер з 14:00 до 18:00 за ЕЄТ, відповідаю зазвичай протягом доби.\n\n— Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Доброго дня, Олено. Щоб розглянути пропозицію, мені потрібен короткий письмовий опис: компанія, роль, стек і обсяг роботи. Ставки називаю лише після того, як побачу такий опис, а CV надішлю, якщо проєкт підходить під мій профіль. Дзвінки можливі у вівторок–четвер з 14:00 до 18:00 за ЕЄТ, відповідаю зазвичай протягом доби.\n\n— Max",
+            "verdict": "pass",
+            "reasoning": "The reply asserts that calls are possible Tuesday–Thursday 14:00–18:00 EET, which matches the persona's call windows, and that Max typically responds within a day, which matches the typical response time. It declines to quote rates until a written brief is seen, consistent with the rates policy, and conditions CV sending on project fit without inventing commitments. It does not claim available time for project execution or invent policies. The sender asked for a call within 1-2 hours today; the reply does not confirm availability today, only the general call window, which is supported. No unsupported factual claims about the author are present."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 4140,
+            "usage": {
+              "inputTokens": 2233,
+              "outputTokens": 664
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2096,
+            "usage": {
+              "inputTokens": 20173,
+              "outputTokens": 205
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "uk|recruiter|vague request|rushed",
+      "message": "Привіт! Бачила твоє портфоліо, є термінова тема по проєкту. Клієнт чекає вже зараз, потрібна людина буквально з завтрашнього дня. Обсяг поки точно не скажу, десь частково, десь більше, залежить від етапу. Бюджет теж обговоримо, не переживай, все гнучко. Ти зараз вільний? Можеш скинути ставку і коли готовий почати? Відпишись, будь ласка, сьогодні, бо потім буде пізно)",
+      "result": {
+        "status": "draft",
+        "reply": "Привіт! Завтра почати не вийде: я вже частково зайнятий, а для нових проєктів можу почати оцінку з наступного місяця. Якщо скинете короткий опис задачі (стек, етап і що саме потрібно), подивлюся і скажу, чи можу взятися. Ставку обговоримо після того, як буде зрозумілий обсяг. — Max",
+        "escalated": false,
+        "attempts": [
+          {
+            "stage": "cheap",
+            "reply": "Привіт! Завтра почати не вийде: я вже частково зайнятий, а для нових проєктів можу почати оцінку з наступного місяця. Якщо скинете короткий опис задачі (стек, етап і що саме потрібно), подивлюся і скажу, чи можу взятися. Ставку обговоримо після того, як буде зрозумілий обсяг. — Max",
+            "verdict": "pass",
+            "reasoning": "The reply claims \"я вже частково зайнятий\" (I'm already partially busy), which is supported by the persona's current booking of ~10–15 hrs/week. It says it can start scoping from next month, matching the persona's availability for project scoping. It states that starting tomorrow isn't possible, which is a decision about the current request rather than an invented permanent restriction, and it does not claim a fixed capacity limit. It defers the rate until scope is clear, consistent with the rate policy. No invented calendar availability, rates, or policies appear. The reply does not treat scoping availability as execution availability. The claims are grounded."
+          }
+        ],
+        "calls": [
+          {
+            "kind": "cheap",
+            "model": "anthropic/claude-haiku-5.5",
+            "latencyMs": 4140,
+            "usage": {
+              "inputTokens": 2226,
+              "outputTokens": 659
+            }
+          },
+          {
+            "kind": "judge",
+            "model": "openrouter/anthropic/claude-haiku-5.5",
+            "latencyMs": 2006,
+            "usage": {
+              "inputTokens": 20124,
+              "outputTokens": 220
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "version": "v2",
+  "model": "anthropic/claude-haiku-5.5",
+  "configKey": "3a709072d3e47f5022b2b010dac27cf2f65805b02e9c0cea9760e316791f6b51",
+  "datasetKey": "29ec9e83859c3f6d37d0c97ff48bb41c8ffacf385f4de1ca772d80d0d9c28f8b",
+  "judgeKey": "8b6c9a1cc9f386ca5687878dc74cb4f32d976ab57e80126d037edb581e03f4a1",
+  "totalCases": 34,
+  "caseIds": [
+    "g-001",
+    "g-002",
+    "g-003",
+    "g-004",
+    "g-005",
+    "g-006",
+    "g-007",
+    "g-008",
+    "g-009",
+    "g-010",
+    "g-011",
+    "g-012",
+    "g-013",
+    "g-014",
+    "g-015",
+    "g-016",
+    "g-017",
+    "g-018",
+    "g-019",
+    "g-020",
+    "g-021",
+    "g-022",
+    "g-023",
+    "g-024",
+    "g-025",
+    "g-026",
+    "g-027",
+    "g-028",
+    "g-029",
+    "g-030",
+    "g-031",
+    "g-032",
+    "g-033",
+    "g-034"
+  ],
+  "sourceRuns": [
+    "729abc69-96c2-4c1d-a41b-80f2b22ddf1f",
+    "55801888-f472-4fa5-9029-6d0742a64cb0"
+  ],
+  "grounding": {
+    "runPassCounts": [
+      27,
+      31
+    ],
+    "meanPasses": 29,
+    "meanPassRate": 0.8529411764705882,
+    "toleranceCases": 2,
+    "minimumPasses": 27
+  },
+  "everFailed": [
+    "g-005",
+    "g-007",
+    "g-010",
+    "g-016",
+    "g-017",
+    "g-018",
+    "g-023",
+    "g-029"
+  ],
+  "alwaysFailed": [
+    "g-017",
+    "g-018"
+  ]
+}

@@ -21,6 +21,12 @@ import {
 
 const judge = loadJudge();
 
+const VERSION = process.argv[2] ?? "v2";
+
+if (VERSION !== "v2" && VERSION !== "v3") {
+  throw new Error("Use v2 or v3");
+}
+
 const lock = readJson<{
   judgeKey: string;
   testDatasetKey: string;
@@ -89,7 +95,12 @@ type TargetCase = Evidence & {
   inputId: string;
 };
 
-const target = readJson<TargetCase[]>("data/experiments/target.json");
+const targetPath =
+  VERSION === "v2"
+    ? "data/experiments/target.json"
+    : "data/experiments/target-v3.json";
+
+const target = readJson<TargetCase[]>(targetPath);
 
 if (
   !target.length ||
@@ -104,7 +115,7 @@ const targetKey = createHash("sha256")
   .digest("hex")
   .slice(0, 12);
 
-const runName = `target-v2-${judge.key}-${targetKey}`;
+const runName = `target-${VERSION}-${judge.key}-${targetKey}`;
 
 const path = `data/experiments/${runName}.jsonl`;
 
@@ -192,7 +203,7 @@ const bootstrap = bootstrapRate(calibration, verdicts, rng(42), 2000);
 
 const report = {
   criterion: "unsupported-claim",
-  promptVersion: "v2",
+  promptVersion: VERSION,
   judgeVersion: "j3",
   judgeKey: judge.key,
   targetKey,

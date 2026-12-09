@@ -7,7 +7,7 @@ const root = process.env.REPLY_DESK_ROOT ?? process.cwd();
 
 const version = process.env.REPLY_DESK_PROMPT_VERSION ?? "v2";
 
-if (version !== "v1" && version !== "v2") {
+if (version !== "v1" && version !== "v2" && version !== "v3") {
   throw new Error(`Unknown prompt version: ${version}`);
 }
 

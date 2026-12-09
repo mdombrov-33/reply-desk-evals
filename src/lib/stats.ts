@@ -144,3 +144,75 @@ export function bootstrapRate(
     interval,
   };
 }
+
+export type PairedVerdict = {
+  baseline: Verdict;
+  treatment: Verdict;
+};
+
+export function pairedStats(pairs: PairedVerdict[]) {
+  if (!pairs.length) {
+    throw new Error("Empty paired dataset");
+  }
+
+  let bothPass = 0;
+  let bothFail = 0;
+  let improved = 0;
+  let regressed = 0;
+
+  for (const pair of pairs) {
+    if (pair.baseline === "pass" && pair.treatment === "pass") {
+      bothPass++;
+    } else if (pair.baseline === "fail" && pair.treatment === "fail") {
+      bothFail++;
+    } else if (pair.baseline === "fail" && pair.treatment === "pass") {
+      improved++;
+    } else {
+      regressed++;
+    }
+  }
+
+  const n = pairs.length;
+
+  return {
+    n,
+    bothPass,
+    bothFail,
+    improved,
+    regressed,
+
+    baselinePassRate: (bothPass + regressed) / n,
+
+    treatmentPassRate: (bothPass + improved) / n,
+
+    difference: (improved - regressed) / n,
+  };
+}
+
+export function bootstrapPaired(
+  pairs: PairedVerdict[],
+  random: () => number,
+  iterations = 2000,
+) {
+  if (!pairs.length) {
+    throw new Error("Empty paired dataset");
+  }
+
+  const estimates: number[] = [];
+
+  for (let i = 0; i < iterations; i++) {
+    const sample = Array.from(
+      { length: pairs.length },
+      () => pairs[Math.floor(random() * pairs.length)],
+    );
+
+    estimates.push(pairedStats(sample).difference);
+  }
+
+  estimates.sort((a, b) => a - b);
+
+  return {
+    iterations,
+    interval: [quantile(estimates, 0.025), quantile(estimates, 0.975)],
+  };
+}

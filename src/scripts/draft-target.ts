@@ -10,8 +10,8 @@ import type { Evidence } from "../lib/judge";
 
 const VERSION = process.env.REPLY_DESK_PROMPT_VERSION ?? "v2";
 
-if (VERSION !== "v2") {
-  throw new Error("This experiment requires V2");
+if (VERSION !== "v2" && VERSION !== "v3") {
+  throw new Error("Use v2 or v3");
 }
 
 const cohort = readJson<{
@@ -85,14 +85,52 @@ const historical = await db.execute({
   args: [VERSION],
 });
 
+if (VERSION === "v2" && !historical.rows.length) {
+  throw new Error("Missing historical V2 evidence");
+}
+
 if (
-  !historical.rows.length ||
   historical.rows.some(
     (r) =>
       String(r.instructions) !== instructions || String(r.model) !== modelId,
   )
 ) {
-  throw new Error("Current V2 configuration differs from historical evidence");
+  throw new Error(`Current ${VERSION} differs from historical evidence`);
+}
+
+if (VERSION === "v3") {
+  const baseline = readJson<(Evidence & { id: string; inputId: string })[]>(
+    "data/experiments/target.json",
+  );
+
+  const baselineIds = new Set(baseline.map((c) => c.inputId));
+
+  if (
+    baseline.length !== targetIds.length ||
+    baselineIds.size !== targetIds.length ||
+    targetIds.some((id) => !baselineIds.has(id))
+  ) {
+    throw new Error("Baseline and treatment inputs differ");
+  }
+
+  if (baseline.some((c) => c.facts !== facts)) {
+    throw new Error("Persona changed between V2 and V3");
+  }
+
+  const baselineModels = await db.execute({
+    sql: `
+      SELECT DISTINCT model
+      FROM traces
+      WHERE prompt_version = 'v2'
+    `,
+  });
+
+  if (
+    !baselineModels.rows.length ||
+    baselineModels.rows.some((r) => String(r.model) !== modelId)
+  ) {
+    throw new Error("Model changed between V2 and V3");
+  }
 }
 
 type TargetCase = Evidence & {
@@ -241,7 +279,12 @@ for (const inputId of targetIds) {
   );
 }
 
-writeJson("data/experiments/target.json", target);
+const outputPath =
+  VERSION === "v2"
+    ? "data/experiments/target.json"
+    : "data/experiments/target-v3.json";
+
+writeJson(outputPath, target);
 
 console.log("Target traces:", target.length);
-console.log("Saved data/experiments/target.json");
+console.log("Saved:", outputPath);

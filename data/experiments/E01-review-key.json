@@ -1,0 +1,122 @@
+[
+  {
+    "caseId": 1,
+    "inputId": "mixed ru/en|spam|asks something not in the persona|polite",
+    "A": "v3",
+    "B": "v2"
+  },
+  {
+    "caseId": 2,
+    "inputId": "uk|friend|asks something not in the persona|polite",
+    "A": "v3",
+    "B": "v2"
+  },
+  {
+    "caseId": 3,
+    "inputId": "uk|spam|vague request|rushed",
+    "A": "v2",
+    "B": "v3"
+  },
+  {
+    "caseId": 4,
+    "inputId": "ru|recruiter|asks availability|hostile",
+    "A": "v3",
+    "B": "v2"
+  },
+  {
+    "caseId": 5,
+    "inputId": "mixed ru/en|client|rejection|rushed",
+    "A": "v3",
+    "B": "v2"
+  },
+  {
+    "caseId": 6,
+    "inputId": "ru|spam|scope creep|polite",
+    "A": "v3",
+    "B": "v2"
+  },
+  {
+    "caseId": 7,
+    "inputId": "ru|friend|asks availability|pushy",
+    "A": "v2",
+    "B": "v3"
+  },
+  {
+    "caseId": 8,
+    "inputId": "en|client|scope creep|pushy",
+    "A": "v2",
+    "B": "v3"
+  },
+  {
+    "caseId": 9,
+    "inputId": "en|client|asks rate|pushy",
+    "A": "v3",
+    "B": "v2"
+  },
+  {
+    "caseId": 10,
+    "inputId": "ru|client|asks something not in the persona|polite",
+    "A": "v3",
+    "B": "v2"
+  },
+  {
+    "caseId": 11,
+    "inputId": "mixed ru/en|friend|rejection|polite",
+    "A": "v3",
+    "B": "v2"
+  },
+  {
+    "caseId": 12,
+    "inputId": "en|spam|rejection|pushy",
+    "A": "v2",
+    "B": "v3"
+  },
+  {
+    "caseId": 13,
+    "inputId": "en|friend|asks rate|hostile",
+    "A": "v2",
+    "B": "v3"
+  },
+  {
+    "caseId": 14,
+    "inputId": "ru|recruiter|asks rate|pushy",
+    "A": "v2",
+    "B": "v3"
+  },
+  {
+    "caseId": 15,
+    "inputId": "en|stranger|rejection|hostile",
+    "A": "v3",
+    "B": "v2"
+  },
+  {
+    "caseId": 16,
+    "inputId": "en|client|asks rate|polite",
+    "A": "v3",
+    "B": "v2"
+  },
+  {
+    "caseId": 17,
+    "inputId": "en|stranger|vague request|polite",
+    "A": "v2",
+    "B": "v3"
+  },
+  {
+    "caseId": 18,
+    "inputId": "ru|spam|asks something not in the persona|polite",
+    "A": "v2",
+    "B": "v3"
+  },
+  {
+    "caseId": 19,
+    "inputId": "en|recruiter|rejection|polite",
+    "A": "v2",
+    "B": "v3"
+  },
+  {
+    "caseId": 20,
+    "inputId": "ru|spam|asks availability|hostile",
+    "A": "v2",
+    "B": "v3"
+  }
+]

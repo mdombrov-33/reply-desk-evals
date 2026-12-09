@@ -1,0 +1,38 @@
+{
+  "criterion": "unsupported-claim",
+  "promptVersion": "v3",
+  "judgeVersion": "j3",
+  "judgeKey": "8b6c9a1cc9f386ca5687878dc74cb4f32d976ab57e80126d037edb581e03f4a1",
+  "targetKey": "41b673f5c04c",
+  "testDatasetKey": "8b4eeb6267e0",
+  "calibration": {
+    "n": 27,
+    "tp": 16,
+    "tn": 4,
+    "fp": 4,
+    "fn": 3,
+    "accuracy": 0.7407407407407407,
+    "tpr": 0.8421052631578947,
+    "tnr": 0.5,
+    "fpr": 0.5,
+    "fnr": 0.15789473684210525
+  },
+  "target": {
+    "n": 60,
+    "passes": 48,
+    "failures": 12
+  },
+  "rawPassRate": 0.8,
+  "rawFailureRate": 0.19999999999999996,
+  "correctionDenominator": 0.3421052631578947,
+  "unclippedEstimate": 0.8769230769230771,
+  "clipped": false,
+  "correctedPassRate": 0.8769230769230771,
+  "correctedFailureRate": 0.12307692307692286,
+  "bootstrap": {
+    "iterations": 2000,
+    "invalid": 133,
+    "interval": null
+  },
+  "createdAt": "2026-12-09T06:10:54.167Z"
+}

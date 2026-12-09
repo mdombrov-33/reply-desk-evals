@@ -1,0 +1,87 @@
+name: Reply Desk evals
+
+on:
+  push:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  workflow_dispatch:
+    inputs:
+      paid:
+        description: Run the paid golden regression suite
+        type: boolean
+        default: false
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Unit tests and dataset validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
+      - run: bun install --frozen-lockfile
+
+      - run: bun test src/lib
+
+      - run: bun run src/scripts/prepare-ci.ts --check-only
+
+  regression:
+    name: Paid golden regression (opt-in)
+    needs: unit
+
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.paid && github.ref_name == github.event.repository.default_branch) ||
+      (github.event_name == 'schedule' && vars.RUN_NIGHTLY_EVALS == 'true') ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && contains(github.event.pull_request.labels.*.name, 'run-evals'))
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    env:
+      REPLY_DESK_PROMPT_VERSION: v2
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
+      - run: bun install --frozen-lockfile
+
+      - run: bun run src/scripts/prepare-ci.ts
+
+      - name: Verify runtime and run golden suite
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo 'Missing OPENROUTER_API_KEY secret' >&2
+            exit 1
+          fi
+
+          bun run src/scripts/regression.ts --ci --check-only
+          bun run src/scripts/regression.ts --ci
+
+      - name: Save regression report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-regression-${{ github.run_id }}-${{ github.run_attempt }}
+          path: data/experiments/regression-*.json
+          if-no-files-found: warn
+          retention-days: 7

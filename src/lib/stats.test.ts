@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test";
 
-import { confusion } from "./stats";
+import { confusion, correctedRate, bootstrapRate } from "./stats";
+
+import { rng } from "./records";
 
 describe("confusion", () => {
   test("perfect judge", () => {
@@ -63,5 +65,65 @@ describe("confusion", () => {
     expect(result.accuracy).toBeNull();
     expect(result.tpr).toBeNull();
     expect(result.tnr).toBeNull();
+  });
+});
+
+describe("correctedRate", () => {
+  test("perfect judge needs no correction", () => {
+    expect(correctedRate(0.8, 1, 1)).toBeCloseTo(0.8);
+  });
+
+  test("corrects an imperfect judge", () => {
+    expect(correctedRate(0.8, 0.9, 0.9)).toBeCloseTo(0.875);
+  });
+
+  test("rejects an uninformative judge", () => {
+    expect(correctedRate(0.5, 0.5, 0.5)).toBeNull();
+  });
+
+  test("clamps estimates above one", () => {
+    expect(correctedRate(0.95, 0.8, 0.8)).toBe(1);
+  });
+
+  test("clamps estimates below zero", () => {
+    expect(correctedRate(0.05, 0.8, 0.8)).toBe(0);
+  });
+
+  test("uses our actual calibration", () => {
+    expect(
+      correctedRate(0.7 * (16 / 19) + 0.3 * 0.5, 16 / 19, 4 / 8),
+    ).toBeCloseTo(0.7);
+  });
+});
+
+describe("bootstrapRate", () => {
+  test("perfect judge and all-pass target", () => {
+    const result = bootstrapRate(
+      [
+        { human: "pass", judge: "pass" },
+        { human: "fail", judge: "fail" },
+      ],
+      ["pass", "pass"],
+      rng(42),
+      100,
+    );
+
+    expect(result.invalid).toBe(0);
+    expect(result.interval).toEqual([1, 1]);
+  });
+
+  test("uninformative judge produces no interval", () => {
+    const result = bootstrapRate(
+      [
+        { human: "pass", judge: "pass" },
+        { human: "fail", judge: "pass" },
+      ],
+      ["pass", "pass"],
+      rng(42),
+      100,
+    );
+
+    expect(result.invalid).toBe(100);
+    expect(result.interval).toBeNull();
   });
 });

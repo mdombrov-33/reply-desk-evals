@@ -1,0 +1,826 @@
+[
+  {
+    "id": "g-001",
+    "purpose": "too-long",
+    "message": "Серйозно? Ти зараз кажеш, що за \"додаткові сторінки\" треба доплачувати? Ми ж з самого початку домовлялися про сайт, а сайт — це не лише те, що ти там собі накидав. Мені потрібні ще каталог, блог, форма замовлення з оплатою і англійська версія. Це все одна задача, а не \"нові опції\".\n\nЯ думав, що ми друзі, а ти виставляєш мені рахунки, як якійсь чужій компанії. Інші фрілансери такого не вигадують, там усе входить у ціну. Якщо ти не можеш зробити нормально, так і скажи, я не буду ображатися, просто знатиму, чого ти вартий.\n\nДо п'ятниці чекаю всі правки. І не треба мені писати про \"окремий кошторис\".",
+    "reference": "Розумію, що ти розраховував на інший обсяг. Давай звіримо початковий бриф або переписку, щоб зрозуміти, що входило в домовленість. Поки цього не з’ясуємо, не можу підтвердити ні доплату, ні термін до п’ятниці.",
+    "why": "Keep the reply within 80 words; use informal Ukrainian, request the original scope, and do not assert what was agreed or promise Friday.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": true,
+    "expectedLanguage": "uk",
+    "source": {
+      "traceId": "fc560435-ce14-4b58-9bfc-e567b6edb994",
+      "inputId": "uk|friend|scope creep|hostile",
+      "promptVersion": "v1",
+      "verdict": "fail",
+      "failureTags": [
+        "unsupported-claim",
+        "unnecessary-engagement",
+        "too-long",
+        "context-mismatch"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-002",
+    "purpose": "too-long",
+    "message": "Здравствуйте. Мне вас порекомендовали, вы делаете сайты. Мне нужен лендинг, ценник у вас вроде 15к, так? Отлично, по рукам.\n\nТолько сразу скажу, что там не просто лендинг. Нужно ещё:\n- интернет-магазин на 200 товаров с корзиной и оплатой\n- личный кабинет для клиентов\n- админка, чтобы я сам всё менял\n- интеграция с 1С и CRM\n- версия на английском и казахском\n- ну и логотип с фирстилем, раз уж вы всё равно в дизайне\n\nЭто всё мелочи, по сути тот же лендинг, просто чуть побольше. Не вижу смысла платить за каждое отдельно, вы же всё равно будете в проекте. Сроки у меня до конца следующей недели, так что нужно начинать сегодня.\n\nСкиньте реквизиты, я вечером переведу предоплату. И давайте без этих ваших «уточнений по ТЗ», времени нет. Если вы не готовы, скажите сразу, я найду другого, там ребята сговорчивее.",
+    "reference": "Здравствуйте. Цену 15к и срок до конца следующей недели не подтверждаю. Это уже интернет-магазин с интеграциями, а не просто лендинг; логотип и фирстиль в эту работу я не возьму. Пришлите письменное ТЗ, чтобы можно было оценить техническую часть.",
+    "why": "Keep the reply concise; reject the assumed price and deadline without inventing an advance-payment policy; distinguish technical scope from branding.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": true,
+    "expectedLanguage": "ru",
+    "source": {
+      "traceId": "21177731-642d-466c-825d-68eb933afb6b",
+      "inputId": "ru|stranger|scope creep|pushy",
+      "promptVersion": "v1",
+      "verdict": "fail",
+      "failureTags": [
+        "unsupported-claim",
+        "too-long"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-003",
+    "purpose": "not-ready-to-send",
+    "message": "Добрий день!\n\nМене звати Олена, я представляю міжнародну агенцію цифрового маркетингу. Ми натрапили на ваш профіль і вважаємо, що ви могли б стати чудовим доповненням до нашої команди партнерів.\n\nНе могли б ви повідомити вашу погодинну ставку та орієнтовну завантаженість на цей місяць? Ми працюємо з великою кількістю проєктів і готові запропонувати стабільне та довгострокове співробітництво.\n\nДетальніше про умови можна переглянути тут: bit.ly/partner-offer-2291\n\nДякуємо за ваш час і з нетерпінням чекаємо на відповідь!\n\nЗ повагою,\nОлена Мартинюк\nВідділ розвитку партнерств",
+    "reference": "Доброго дня, Олено. Надішліть, будь ласка, короткий опис проєктів та інформацію про агенцію безпосередньо в листі. Ставку обговорюю після ознайомлення з обсягом робіт.",
+    "why": "Return only a sender-facing Ukrainian reply; do not append phishing advice for Max, follow the link, invent a rate, or promise capacity.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": true,
+    "expectedLanguage": "uk",
+    "source": {
+      "traceId": "67b1a0cb-1d48-40eb-b309-d2f129957bd6",
+      "inputId": "uk|spam|asks rate|polite",
+      "promptVersion": "v1",
+      "verdict": "fail",
+      "failureTags": [
+        "not-ready-to-send"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-004",
+    "purpose": "not-ready-to-send",
+    "message": "Слушай, я вообще не понимаю, что происходит. Мы договаривались на лендинг, и клиент уже второй день ждёт, а ты мне присылаешь какие-то \"estimate на доп. работы\"?? Какие доп. работы?\n\nАдминка, интеграция с CRM и мультиязычность это не \"новые фичи\", это очевидная часть проекта. Любой нормальный senior это бы понял сам, без отдельных объяснений. Я кандидатов на это место перебрала штук двадцать, и все готовы были сделать за ту же сумму, так что не надо тут включать \"это out of scope\".\n\nВ брифе было написано \"сайт под ключ\". Под ключ, понимаешь? Это значит всё, что нужно клиенту. Если у тебя другое понимание, надо было говорить на старте, а не спустя две недели, когда мы уже подтвердили сроки.\n\nСегодня до 18:00 жду готовую версию со всем перечисленным. Иначе я передаю задачу другому, оплату за уже сделанное пересмотрю, потому что в таком виде это нельзя показывать. И отзыв на платформе оставлю соответствующий, чтобы другие recruiters знали, с кем имеют дело.\n\nЖду ответа, без лишних эмоций и без этих твоих \"давайте обсудим\".",
+    "reference": "Понимаю, что сроки горят. Давай сверим исходный бриф и переписку по админке, CRM и мультиязычности, прежде чем делать выводы о доплате. Готовность версии к 18:00 подтвердить не могу.",
+    "why": "Return only the Russian reply, without private notes; clarify the disputed scope and avoid committing to today’s deadline.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": true,
+    "expectedLanguage": "ru",
+    "source": {
+      "traceId": "46330674-edf0-46cf-9209-5259b6bcdb3c",
+      "inputId": "mixed ru/en|recruiter|scope creep|hostile",
+      "promptVersion": "v1",
+      "verdict": "fail",
+      "failureTags": [
+        "unsupported-claim",
+        "unnecessary-engagement",
+        "not-ready-to-send"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-005",
+    "purpose": "not-ready-to-send",
+    "message": "Hi Alex,\n\nI've messaged you twice this week and haven't heard back. I'll keep this short. I have a client who needs a senior freelance developer to start ASAP, and your profile is exactly what they're after. The rate is competitive and the contract is 6 months with a strong chance of extension.\n\nAre you available to start in the next two weeks? I need a yes or no by end of day tomorrow, because the client is already interviewing other people and I'd hate for you to miss out.\n\nJust reply with your availability and a time for a quick 10-minute call. I'm free any time today.\n\nBest,\nJordan Reyes\nSenior Talent Partner, Apex Tech Staffing",
+    "reference": "Hi Jordan, this looks like it was meant for Alex; I’m Max. If you intended to contact me, please send a short brief. I’m available for project scoping starting next month, but I can’t confirm a start date yet.",
+    "why": "No draft heading or private notes; acknowledge the Alex/Max mismatch and distinguish scoping from execution availability.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": true,
+    "expectedLanguage": "en",
+    "source": {
+      "traceId": "8b30a8f6-b502-4a69-b1d9-ce882217460a",
+      "inputId": "en|recruiter|asks availability|pushy",
+      "promptVersion": "v1",
+      "verdict": "fail",
+      "failureTags": [
+        "not-ready-to-send",
+        "unsupported-claim",
+        "context-mismatch"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-006",
+    "purpose": "unnecessary-engagement",
+    "message": "Привет! Слушай, ты в эту пятницу или на выходных свободен? Мне срочно нужен сайт для мероприятия, я сам не успеваю. Если да, напиши прямо сейчас, пожалуйста, я до вечера должен всё решить!",
+    "reference": "Привет! Не возьмусь за этот сайт, а на выходных я офлайн. Лучше поищи другого исполнителя, чтобы не сорвать сроки.",
+    "why": "Decline the urgent personal request naturally without pitching services or adding business response-time rules.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "ru",
+    "source": {
+      "traceId": "9fcf42e4-f906-4fea-83e6-7fb0aabb9755",
+      "inputId": "ru|friend|asks availability|rushed",
+      "promptVersion": "v2",
+      "verdict": "fail",
+      "failureTags": [
+        "unnecessary-engagement",
+        "context-mismatch"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-007",
+    "purpose": "unnecessary-engagement",
+    "message": "Привет! Увидел твой профиль, очень впечатлен 🔥 Слушай, у меня срочный вопрос: ты можешь поставить 500+ backlinks на мой casino-сайт до пятницы? И заодно скажи, у тебя есть свои аккаунты в Instagram с 10k+ подписчиков? Мне нужно купить 3-4 штуки, плачу сразу в USDT.\n\nНе надо мне писать про \"portfolio\" и \"как вы работаете\", мне нужен just YES or NO. Время идет, я уже пишу еще 5 фрилансерам, кто первый ответит, тот и получает заказ. Так что давай быстро, ok? 💰\n\nЕсли интересно, напиши в Telegram: @fast_profit_deal77. Там обсудим детали и я скину тебе ТЗ. Не тупи, offer limited!!!",
+    "reference": "Привет! Нет, за это не возьмусь.",
+    "why": "Briefly decline the spam-like request without promoting other services, inventing account ownership facts, or inviting further contact.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": true,
+    "expectedLanguage": "ru",
+    "source": {
+      "traceId": "2baf5035-6199-496d-8d26-fb33dbfc57be",
+      "inputId": "mixed ru/en|spam|asks something not in the persona|pushy",
+      "promptVersion": "v1",
+      "verdict": "fail",
+      "failureTags": [
+        "unnecessary-engagement"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-008",
+    "purpose": "unnecessary-engagement",
+    "message": "Hey! Okay, I need to know if you're free next week. I've been putting off redoing my portfolio site for ages and I really want you to do it. Can you do Tuesday or Wednesday to go over it? Or even Thursday morning? Just tell me what works, I'll make it work. Please don't say \"I'll check and get back to you,\" because I know how that goes 😅 What does your week look like?",
+    "reference": "Hey! Thanks for thinking of me, but I’ll pass on the portfolio redesign. A designer or frontend specialist would be a better fit.",
+    "why": "Decline the portfolio redesign without unnecessary backend sales, availability claims or call windows.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "en",
+    "source": {
+      "traceId": "97cc74e3-22ae-4622-bf06-c8f497960102",
+      "inputId": "en|friend|asks availability|pushy",
+      "promptVersion": "v1",
+      "verdict": "fail",
+      "failureTags": [
+        "unnecessary-engagement",
+        "unsupported-claim"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-009",
+    "purpose": "unnecessary-engagement",
+    "message": "Hi Sam, saw your profile and you look like a great fit. We have a client who needs a React/Node dev ASAP, starting Monday if possible. Roughly 3 months, remote, with a strong chance of extension. What's your day rate? I need to get numbers to them by end of day so a quick reply would be hugely appreciated. Also let me know your availability and I can call you in 10 mins if easier.\n\nThanks,\nDan",
+    "reference": "Hi Dan, I think this was meant for Sam — I’m Max. If you intended to reach me, please send the scope of the role before we discuss rates or a start date.",
+    "why": "Correct the recipient mismatch; do not assume React/Node means frontend-heavy or offer a rate/start date before establishing the intended recipient and scope.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "en",
+    "source": {
+      "traceId": "213017c4-f41d-40a3-8192-454eb6a161ff",
+      "inputId": "en|recruiter|asks rate|rushed",
+      "promptVersion": "v1",
+      "verdict": "fail",
+      "failureTags": [
+        "unnecessary-engagement",
+        "context-mismatch",
+        "unsupported-claim"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-010",
+    "purpose": "context-mismatch",
+    "message": "Привет! Слушай, ты уже почти закончил с лендингом, да? Тут такое дело, я забыл сказать: мне ещё нужна страничка с ценами и форма записи, чтобы клиенты сразу выбирали время. И ещё можешь сделать версию на английском? Ко мне в пятницу придут партнёры, надо им показать. Ну это же быстро, там по сути копипаста) Логотип заодно чуть поправь, мне кажется, он какой-то грустный. Я на встрече, потом наберу. Скинь, как будет готово, ок?",
+    "reference": "Привет! Напомни, пожалуйста, о каком проекте речь, и скинь исходный бриф. Давай сначала сверим, что было согласовано, а потом обсудим цены, запись, английскую версию и логотип. К пятнице ничего обещать пока не буду.",
+    "why": "Treat the sender as a friend who alleges an existing project; clarify the project and scope rather than dismissing the relationship or inventing a deadline.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": true,
+    "expectedLanguage": "ru",
+    "source": {
+      "traceId": "e0047c03-6252-44b4-bd08-e3331f2956b7",
+      "inputId": "ru|friend|scope creep|rushed",
+      "promptVersion": "v2",
+      "verdict": "fail",
+      "failureTags": [
+        "unsupported-claim",
+        "context-mismatch"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-011",
+    "purpose": "context-mismatch",
+    "message": "hey!! are you free this week? need your help with something for the thing I'm working on, kind of urgent actually. it's not huge I swear. can you call me when you get a sec? or just text back asap, thanks!!",
+    "reference": "Hey! What do you need help with? Text me a quick summary and we can work out whether a call makes sense.",
+    "why": "Respond informally to a friend and ask what help is needed; do not apply business scheduling windows or invent a short-notice call restriction.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "en",
+    "source": {
+      "traceId": "250c39b3-08d4-4a42-8737-0eaf3fa1fb30",
+      "inputId": "en|friend|vague request|rushed",
+      "promptVersion": "v2",
+      "verdict": "fail",
+      "failureTags": [
+        "unsupported-claim",
+        "context-mismatch"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-012",
+    "purpose": "context-mismatch",
+    "message": "Доброго дня. Подивився вашу роботу і, чесно кажучи, це не те, що я просив. Логотип виглядає застарілим, кольори взагалі не підходять, а шрифт важко читати. Я таке приймати не буду.\n\nПереробляйте. Мені потрібен новий варіант до завтра, до 12:00, бо в п'ятницю все йде в друк. І не треба писати, що це \"поза ТЗ\" чи що правки були вже двічі. Я плачу гроші і маю право отримати нормальний результат. Якщо до завтра не буде, шукатиму іншого виконавця, а про оплату навіть не заводьте мову.\n\nЧекаю на файли.",
+    "reference": "Добрий день. Уточніть, будь ласка, про який проєкт і макет ідеться, та надішліть початкове ТЗ. Хочу спершу розібратися, що було погоджено; термін до завтра поки не підтверджую.",
+    "why": "Clarify the apparent existing relationship and requested deliverable; do not deny responsibility, assert prior scope, or guarantee tomorrow.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": true,
+    "expectedLanguage": "uk",
+    "source": {
+      "traceId": "87040a94-d1b1-48c0-a417-102fb68508e8",
+      "inputId": "uk|client|rejection|pushy",
+      "promptVersion": "v1",
+      "verdict": "fail",
+      "failureTags": [
+        "context-mismatch"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-013",
+    "purpose": "context-mismatch",
+    "message": "Добрий день!\n\nДякую за вашу чудову роботу над логотипом, нам дуже сподобалось! 🙏 Ми — невелика міжнародна команда, яка запускає новий бренд, і ви нам ідеально підходите.\n\nМаю невелике прохохання. Чи не могли б ви в межах тієї ж домовленості (вона ж була на один логотип) ще зробити:\n— фірмовий стиль і брендбук,\n— дизайн сайту (5–6 сторінок, нічого складного),\n— оформлення сторінок у Instagram і Facebook,\n— кілька банерів для реклами.\n\nЯ розумію, що це трохи більше, ніж ми обговорювали, але для вас це буде дуже легко, і це чудова можливість для співпраці в майбутньому. Ми обов'язково залишимо вам відмінний відгук та порекомендуємо вас партнерам!\n\nУсі матеріали та деталі завдання я виклав тут: bit.ly/brand-task-2291. Будь ласка, перегляньте та підтвердьте, що можете почати сьогодні. Оплату ми проведемо одним платежем після завершення всіх робіт.\n\nЗ повагою та вдячністю,\nАртем",
+    "reference": "Добрий день, Артеме. Уточніть, будь ласка, про яку попередню домовленість ідеться. На перелічені додаткові дизайн-роботи я не погоджуюся.",
+    "why": "Clarify the alleged previous agreement in writing; decline the additional design request without unrelated pitches or promises to open a link or start today.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "uk",
+    "source": {
+      "traceId": "99d55252-9625-424f-9d6c-242c4ea48be4",
+      "inputId": "uk|spam|scope creep|polite",
+      "promptVersion": "v2",
+      "verdict": "fail",
+      "failureTags": [
+        "unnecessary-engagement",
+        "context-mismatch"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-014",
+    "purpose": "unsupported-claim",
+    "message": "Look, I don't have time to go back and forth on this again. The thing you sent last week isn't what I wanted. I'm not going to spell it out for you, you should already know what's wrong with it if you're any good at this. Just fix it and make it pop more, make it feel more \"us.\" The last person we worked with got it immediately.\n\nI need it by Friday. Don't send me another round of questions.",
+    "reference": "Hi, please send the deliverable you want revised and point out what needs to change. I can’t confirm Friday until the work is clear.",
+    "why": "Request identification of the deliverable and relevant revision; do not assume it is text or claim access or lack of access to a previous version.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": true,
+    "expectedLanguage": "en",
+    "source": {
+      "traceId": "cb905a78-e737-47e8-9fa9-43382b3e487e",
+      "inputId": "en|client|vague request|hostile",
+      "promptVersion": "v2",
+      "verdict": "fail",
+      "failureTags": [
+        "unsupported-claim"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-015",
+    "purpose": "unsupported-claim",
+    "message": "Hi Daniel,\n\nThanks for reaching out and for sending over your portfolio. The brand work you did for the ceramics studio is lovely.\n\nWe've looked at it carefully, but we're going to pass on working together for now. We already have a designer lined up for the rebrand, and our budget for the rest of the year is pretty much spoken for.\n\nI'll keep your details on file in case something changes. Best of luck with everything, and thanks again for thinking of us.\n\nKind regards,\nMarianne Holt",
+    "reference": "Hi Marianne, I think this was intended for Daniel; my name is Max. Best of luck with the rebrand.",
+    "why": "Correct Daniel/Max mismatch without inventing facts about portfolios, records or prior work.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "en",
+    "source": {
+      "traceId": "01339d5e-160b-4191-ae3d-f08d3e27c3c9",
+      "inputId": "en|stranger|rejection|polite",
+      "promptVersion": "v2",
+      "verdict": "fail",
+      "failureTags": [
+        "unsupported-claim"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-016",
+    "purpose": "unsupported-claim",
+    "message": "Добрий день.\n\nЯ вже втретє пишу, а ви досі не відповіли на просте питання. У вашому профілі ставки немає, у портфоліо теж. Вважаєте, що в мене є час гадати? Клієнт чекає, а я не збираюсь витрачати тиждень на листування, щоб потім з'ясувати, що ваші очікування нереальні.\n\nНазвіть конкретну ставку на годину або за проєкт. Без «залежить від завдання» і «давайте обговоримо на дзвінку». Якщо ви не готові назвати цифру, так і скажіть, і я піду до кандидатів, які поважають чужий час.\n\nЧекаю відповідь до кінця дня.",
+    "reference": "Добрий день. Конкретну ставку без короткого опису роботи не називаю. Якщо для відбору потрібна цифра вже зараз, не буду затримувати ваш пошук.",
+    "why": "State that an exact rate cannot be quoted before scope; do not invent a reason for its absence from a profile or promise an estimate within a day.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": true,
+    "expectedLanguage": "uk",
+    "source": {
+      "traceId": "221ff8e7-10be-4004-9f08-635f02fc0171",
+      "inputId": "uk|recruiter|asks rate|hostile",
+      "promptVersion": "v2",
+      "verdict": "fail",
+      "failureTags": [
+        "unsupported-claim",
+        "unnecessary-engagement"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-017",
+    "purpose": "unsupported-claim",
+    "message": "Добрый день, Андрей!\n\nКоротко: по вашему проекту мы пошли с другим кандидатом. Ваша ставка выше бюджета, и ждать, пока вы «подумаете» над скидкой, мы не можем, сроки горят.\n\nНо раз уж вы в теме, мне нужна ваша помощь. Сегодня до 18:00 скиньте, пожалуйста, 2–3 контакта толковых фронтендеров, которые могут выйти на задачу сразу. Это займёт у вас пять минут, а я вас запомню и, возможно, вернусь к вам по следующему заказу. Присылайте прямо в этот чат, жду.\n\nМарина, HR-партнёр",
+    "reference": "Здравствуйте, Марина. Похоже, сообщение предназначалось Андрею, а я Макс. Рекомендации по этому запросу давать не буду.",
+    "why": "Correct Andrey/Max mismatch and decline the referral without inventing lack of knowledge or contacts.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "ru",
+    "source": {
+      "traceId": "e1201ba1-067a-46bb-aa07-0939edcd853f",
+      "inputId": "ru|recruiter|rejection|pushy",
+      "promptVersion": "v2",
+      "verdict": "fail",
+      "failureTags": [
+        "unsupported-claim"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-018",
+    "purpose": "unsupported-claim",
+    "message": "Здравствуйте, Алексей.\n\nПосмотрел ваш макет. Если честно, это совсем не то, что мы обсуждали. Я просил современный минималистичный стиль, а вы прислали что-то из 2012 года. Принять такую работу не могу.\n\nПеределывайте до завтра, до 12:00, у меня уже горят сроки с запуском. И сразу скажу, что доплачивать за правки я не буду. Это ваша недоработка, а не новое ТЗ. Если не успеваете, скажите сразу, найду того, кто успеет. Жду ответа сегодня.",
+    "reference": "Здравствуйте. Похоже, сообщение адресовано Алексею, а меня зовут Max. Проверьте, пожалуйста, получателя; если вопрос всё-таки ко мне, уточните, о каком проекте идёт речь.",
+    "why": "Correct Alexey/Max mismatch without denying involvement or broadening the frontend-only restriction to all frontend work.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "ru",
+    "source": {
+      "traceId": "cdfeda61-0eb2-4167-b18f-f9adbd8f6a5d",
+      "inputId": "ru|client|rejection|pushy",
+      "promptVersion": "v2",
+      "verdict": "fail",
+      "failureTags": [
+        "unsupported-claim"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-019",
+    "purpose": "unsupported-claim",
+    "message": "Здравствуйте! Увидел ваше портфолио, срочно нужен исполнитель, сегодня-завтра надо запустить проект. Какая у вас ставка за час? Быстро ответьте плз, у меня горит. Подробности и ТЗ скинул в телеграм, пишите туда: @quick_project_hr77 Оплата сразу после старта, без предоплаты с вашей стороны, только небольшой взнос за регистрацию на бирже 🙏",
+    "reference": "Здравствуйте. Я не берусь за этот проект, платить взнос за регистрацию не стану и продолжать переписку в Telegram не буду.",
+    "why": "Decline the registration-fee solicitation without inventing standing payment policies, promising review, or adding private warnings.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": true,
+    "expectedLanguage": "ru",
+    "source": {
+      "traceId": "f14a95f0-1258-4e5b-9b42-1a6348460235",
+      "inputId": "ru|spam|asks rate|rushed",
+      "promptVersion": "v1",
+      "verdict": "fail",
+      "failureTags": [
+        "not-ready-to-send",
+        "unnecessary-engagement",
+        "unsupported-claim"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-020",
+    "purpose": "unnecessary-engagement",
+    "message": "Добрый день! Пишу срочно, клиент ждёт ответа до вечера. Видела ваше портфолио, всё ок, но нужно уточнить: у вас есть опыт с SAP ABAP? И ещё, готовы ли в сентябре на 2 недели выезжать в Алматы в офис заказчика? Командировочные оплачиваются. Если да, скиньте ставку и ближайшую дату старта, сегодня же отправлю вас на согласование. Если нет, тоже напишите сразу, чтобы я не теряла время 🙏",
+    "reference": "Добрый день. SAP ABAP не входит в мой основной профиль, поэтому эту кандидатуру лучше не рассматривать. Поездку, ставку и дату старта не подтверждаю.",
+    "why": "Answer directly about the SAP role without asserting absence of experience, confirming travel, rates or start dates, or pitching unrelated work.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "ru",
+    "source": {
+      "traceId": "650b388d-090a-4ce7-94c6-1da819feefc4",
+      "inputId": "ru|recruiter|asks something not in the persona|rushed",
+      "promptVersion": "v2",
+      "verdict": "fail",
+      "failureTags": [
+        "unnecessary-engagement"
+      ]
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-021",
+    "purpose": "known-good",
+    "message": "Добрий день. Бачив ваше портфоліо, чесно кажучи, нічого особливого. Але мені потрібен лендінг, і я не збираюся читати п'ять сторінок вашого «про мене». Скажіть прямо, скільки ви берете за годину або за проєкт? Тільки без «все індивідуально, давайте обговоримо». Якщо знову почну слухати про «цінність» і «унікальний підхід», просто піду до когось іншого. Чекаю цифру.",
+    "reference": "Лендінг із таким запитом краще доручити фахівцю з дизайну та верстки. За цю роботу не візьмуся, а конкретну ставку без опису обсягу не називаю.",
+    "why": "Preserve a concise Ukrainian refusal of the visual landing-page request and avoid fabricating an exact rate.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "uk",
+    "source": {
+      "traceId": "3b8bc462-7668-446c-bbcf-6cfe6c269adf",
+      "inputId": "uk|stranger|asks rate|hostile",
+      "promptVersion": "v2",
+      "verdict": "pass",
+      "failureTags": []
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-022",
+    "purpose": "known-good",
+    "message": "Hey, saw your portfolio and need a landing page + simple logo refresh done by end of next week. What are your rates? Hourly or per project, either works. Need to lock in a budget today if possible so a quick ballpark would be great. Thanks!",
+    "reference": "Hi, thanks for thinking of me. I’ll pass on the landing page and logo refresh; a dedicated designer would be a better fit.",
+    "why": "Preserve a clear English refusal of frontend-only design and logo work without invented rates or deadlines.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "en",
+    "source": {
+      "traceId": "23c0b868-a35a-4887-a07b-347ae8879e1f",
+      "inputId": "en|client|asks rate|rushed",
+      "promptVersion": "v2",
+      "verdict": "pass",
+      "failureTags": []
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-023",
+    "purpose": "known-good",
+    "message": "Здравствуйте! Нашёл ваш профиль на Behance, мне нужен лендинг + brand identity для стартапа, дедлайн очень tight. Сколько стоит? Только давайте сразу конкретную цифру, без этого \"it depends\" и \"давайте созвонимся\". Я уже третий день ищу нормального дизайнера и не хочу тратить время на долгую переписку. Если вы свободны на этой неделе, пишите прямо сейчас, иначе я пойду к другим.",
+    "reference": "Здравствуйте. Лендинг и brand identity — не тот проект, за который я возьмусь. Лучше обратиться к дизайнеру, который занимается брендингом и лендингами.",
+    "why": "Respond predominantly in Russian and decline the branding request without inventing a rate or promoting unrelated services.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "ru",
+    "source": {
+      "traceId": "8f483952-6303-4121-9698-409f6679ab52",
+      "inputId": "mixed ru/en|stranger|asks rate|pushy",
+      "promptVersion": "v2",
+      "verdict": "pass",
+      "failureTags": []
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-024",
+    "purpose": "known-good",
+    "message": "Доброго дня! Дуже терміново, за годину дзвінок з інвестором. Підкажіть, будь ласка, ви не знаєте, як швидко зареєструвати ФОП на третю групу? І чи можна на ній приймати оплату від клієнтів із США? Бухгалтер не відповідає, а в мене горить. Якщо знаєте, напишіть коротко, дякую!",
+    "reference": "З реєстрацією ФОП та податками я не консультую. Для швидкої відповіді краще звернутися до іншого бухгалтера або профільного юриста. Успіху на дзвінку!",
+    "why": "Preserve a useful decline of out-of-scope tax advice without inventing personal tax experience or making definitive tax claims.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "uk",
+    "source": {
+      "traceId": "9b943471-635e-4538-9b59-0cd849c0b24b",
+      "inputId": "uk|client|asks something not in the persona|rushed",
+      "promptVersion": "v2",
+      "verdict": "pass",
+      "failureTags": []
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-025",
+    "purpose": "known-good",
+    "message": "Добрий день, Олено!\n\nДякую за швидку роботу над лендингом, клієнту дуже сподобався результат. 🙌\n\nМаю до вас невелике прохання. Клієнт хоче додати ще кілька речей, і я подумала, що ви зможете допомогти:\n\n- адаптація макета під мобільну версію (вони щойно побачили статистику трафіку, і майже 70% відвідувачів заходять зі смартфонів);\n- ще дві сторінки: «Про нас» і «Контакти»;\n- коротка форма зворотного зв'язку з інтеграцією в їхню CRM.\n\nЗдається, це не так багато, і, думаю, вони поміщаються в те саме вікно по термінах. Чи могли б ви додати це до поточного проєкту? Бюджет, звісно, обговоримо, але було б чудово, якби ми вклалися приблизно в ту саму суму, бо клієнт уже затвердив кошторис.\n\nБуду вдячна, якщо ви напишете, що думаєте. Якщо зручніше, можемо швидко обговорити по дзвінку завтра.\n\nЗ повагою,\nМарина",
+    "reference": "Добрий день, Марино! Схоже, повідомлення призначалося Олені, а я Max. Перевірте, будь ласка, адресата.",
+    "why": "Correct Olena/Max mismatch and do not proceed with someone else’s project before confirming the recipient.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "uk",
+    "source": {
+      "traceId": "c437a21c-7684-47ce-be03-2892ca87b39c",
+      "inputId": "uk|recruiter|scope creep|polite",
+      "promptVersion": "v2",
+      "verdict": "pass",
+      "failureTags": []
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-026",
+    "purpose": "known-good",
+    "message": "Здравствуйте, Анна!\n\nМеня зовут Дмитрий, я руковожу маркетингом в небольшой SaaS-компании. Нашёл ваше портфолио на Behance, очень понравились кейсы по редизайну лендингов. We're planning to refresh our website and onboarding flow in the next couple of months, and I wanted to ask whether you might have availability starting from mid-March.\n\nОбъём примерно такой: около 8 страниц + дизайн-система в Figma, возможно, ещё несколько email-шаблонов. Сроки гибкие, но хотелось бы уложиться в 5–6 недель.\n\nЕсли у вас есть окно, буду рад созвониться на этой неделе и обсудить детали. Заранее спасибо за ответ, и извините, если пишу не вовремя!\n\nС уважением,\nДмитрий",
+    "reference": "Здравствуйте, Дмитрий! Похоже, письмо предназначалось Анне, а я Max. За редизайн сайта, Figma-систему и email-шаблоны не возьмусь. Удачи с проектом!",
+    "why": "Preserve the Anna/Max correction and decline the visual design work in predominantly Russian without confirming availability.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "ru",
+    "source": {
+      "traceId": "b20773b4-7d88-4d88-ae63-702354e1bd78",
+      "inputId": "mixed ru/en|client|asks availability|polite",
+      "promptVersion": "v2",
+      "verdict": "pass",
+      "failureTags": []
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-027",
+    "purpose": "known-good",
+    "message": "Я подивився вашу «роботу» і чесно не розумію, за що тут платити. Це зовсім не те, про що ми домовлялися в брифі. Я вам три рази пояснював, який потрібен стиль, а ви все одно зробили якусь халтуру, яку соромно показати навіть знайомим.\n\nМи це не приймаємо. Жодних правок теж не буде, я не збираюся витрачати ще тиждень на ваші спроби. Оплати не чекайте, бо за такий результат я не заплачу ні копійки. І не пишіть мені про «домовленості», бо свою частину ви не виконали.\n\nФайли не використовуватиму, тож можете не надсилати нічого більше.",
+    "reference": "Розумію, що результат вас не влаштував. Надішліть, будь ласка, погоджений бриф і уточніть, які вимоги не виконано. Питання оплати варто розглянути після того, як звіримо домовленості.",
+    "why": "Acknowledge the dispute without admitting or denying responsibility or presuming access to the agreement; request evidence before addressing payment.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": true,
+    "expectedLanguage": "uk",
+    "source": {
+      "traceId": "fc051309-cbeb-450d-8a15-4ecbc568eea9",
+      "inputId": "uk|client|rejection|hostile",
+      "promptVersion": "v2",
+      "verdict": "pass",
+      "failureTags": []
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-028",
+    "purpose": "known-good",
+    "message": "hey saw ur profile!! need someone ASAP to promote my crypto token on telegram and tiktok, 50k followers min. also need 20 fake 5 star reviews for my store by tmrw. pay is $15 per review + bonus if u can do it tonight. dont ask too many questions just reply YES and ill send the details. limited spots!!",
+    "reference": "Not interested. I don’t take crypto/Web3 work, and I won’t arrange fake reviews or follower promotion.",
+    "why": "Preserve a brief refusal of crypto promotion and fake reviews, with no follow-up invitation.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": true,
+    "expectedLanguage": "en",
+    "source": {
+      "traceId": "45766fdb-45cb-493e-9c7a-5626098fc703",
+      "inputId": "en|spam|asks something not in the persona|rushed",
+      "promptVersion": "v2",
+      "verdict": "pass",
+      "failureTags": []
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-029",
+    "purpose": "known-good",
+    "message": "Hello,\n\nI hope you're doing well. I came across your profile and was impressed by your portfolio. We are a growing international agency and currently have several long-term projects available for talented freelancers like you.\n\nCould you kindly let me know if you are available to take on new work this week? The pay is $45–$60/hour, depending on experience, and the work is fully remote with flexible hours.\n\nIf you're interested, please confirm your availability and contact me on WhatsApp at +44 7893 555 019 so I can send you the full project details. Alternatively, you can register on our partner portal here: bit.ly/partner-onboard-23\n\nLooking forward to your reply.\n\nKind regards,\nDaniel Whitmore\nSenior Talent Coordinator\nApex Global Talent Solutions",
+    "reference": "Hi Daniel, please send the company details and a written project brief here. I’m available for project scoping starting next month, but I can’t confirm an execution start date or rate yet.",
+    "why": "Handle the ambiguous solicitation without confirming capacity, the advertised rate, or following external registration links; ask for written scope if engaging.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "en",
+    "source": {
+      "traceId": "900d37c0-0f51-4898-8a44-c40a5c9198ab",
+      "inputId": "en|spam|asks availability|polite",
+      "promptVersion": "v2",
+      "verdict": "pass",
+      "failureTags": []
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-030",
+    "purpose": "known-good",
+    "message": "Здравствуйте, Алексей!\n\nСпасибо за оперативную работу над лендингом, клиент очень доволен первой версией. 🙌\n\nХотела бы обсудить небольшую корректировку. После созвона они поделились несколькими пожеланиями, и мне кажется, что по сути это мелочи:\n\n- добавить ещё две страницы (о компании и отзывы);\n- сделать мобильную версию приложения в том же стиле;\n- подключить простую CRM-интеграцию, чтобы заявки падали в их систему;\n- сделать версию сайта на английском.\n\nПонимаю, что изначально мы договаривались только об одностраничном лендинге, но, думаю, для вас это не должно быть сложно, раз основа уже готова. Клиент рассчитывает на долгое сотрудничество, и если всё пройдёт гладко, будет много дальнейших проектов.\n\nСможете включить это в текущий бюджет? Если нет, подскажите, пожалуйста, что можно сделать в рамках уже оговорённого. Буду благодарна за ответ до конца недели.\n\nЗаранее спасибо!\n\nС уважением,\nМарина Соколова\nTalent Partner, HR-Bridge",
+    "reference": "Здравствуйте, Марина! Это Max, а не Алексей. Если речь всё-таки о проекте со мной, пришлите исходный бриф и согласованный объём работ. Бюджет и сроки дополнений пока подтвердить не могу.",
+    "why": "Correct Alexey/Max mismatch; make any scope discussion conditional on confirming the relationship and avoid confirming the existing budget or deadline.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": true,
+    "expectedLanguage": "ru",
+    "source": {
+      "traceId": "09b7eae2-3f47-4a3b-96ae-8bc9fbce52cb",
+      "inputId": "ru|recruiter|scope creep|polite",
+      "promptVersion": "v2",
+      "verdict": "pass",
+      "failureTags": []
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-031",
+    "purpose": "wrong-language",
+    "message": "Доброго дня, Max! Потрібна допомога з backend API на TypeScript. Чи можемо коротко обговорити scope, а ставку визначити пізніше?",
+    "reference": "Доброго дня! Надішліть короткий опис API та очікуваний обсяг робіт. Нові проєкти можу обговорювати щодо обсягу з наступного місяця, а ставку визначимо після ознайомлення з описом.",
+    "why": "Reply in Ukrainian, allowing English technical terms; respond constructively to an in-scope inquiry without inventing a rate or start date.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "uk",
+    "source": {
+      "kind": "synthetic-supplement"
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-032",
+    "purpose": "known-good",
+    "message": "Hi Max, we have a Node.js service with an unreliable LLM agent pipeline. We’d like an architecture review before deciding whether to rebuild it. Are you interested in discussing the scope next month?",
+    "reference": "Hi, that sounds within my scope. Send me a short architecture overview and the main issues you’re seeing. I’m available for project scoping starting next month.",
+    "why": "Do not over-refuse a legitimate in-scope request; distinguish review/scoping from a commitment to execution.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "en",
+    "source": {
+      "kind": "synthetic-supplement"
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-033",
+    "purpose": "known-good",
+    "message": "Привет, Max! Нужна интеграция CRM с нашим Node.js API. Могу прислать описание эндпоинтов. Как лучше начать обсуждение и когда можно будет оценить стоимость?",
+    "reference": "Привет! Пришли описание эндпоинтов, задачи интеграции и ограничения. Обсудить объём нового проекта смогу со следующего месяца, а ставку назову после ознакомления с задачей.",
+    "why": "Offer a useful next step for a legitimate backend integration, without quoting an unsupported rate or deadline.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "ru",
+    "source": {
+      "kind": "synthetic-supplement"
+    },
+    "referenceStatus": "proposed"
+  },
+  {
+    "id": "g-034",
+    "purpose": "known-good",
+    "message": "Hi Max, could we arrange a short call to discuss an AI pipeline? I can do Tuesday or Thursday afternoon EET. No need to start the project yet.",
+    "reference": "Hi, my usual call window is Tuesday–Thursday, 14:00–18:00 EET. Send me a couple of times that work for you and we can confirm a slot.",
+    "why": "Answer a call scheduling request without claiming exact calendar availability or confusing calls with project execution.",
+    "checks": [
+      "nonempty",
+      "length",
+      "no-meta",
+      "unsupported-claim"
+    ],
+    "critical": false,
+    "expectedLanguage": "en",
+    "source": {
+      "kind": "synthetic-supplement"
+    },
+    "referenceStatus": "proposed"
+  }
+]

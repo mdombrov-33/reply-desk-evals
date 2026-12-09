@@ -4,6 +4,7 @@ import { loadJudge } from "../lib/judge";
 import { readJson, writeJson, type Case } from "../lib/records";
 import { validateGolden, normalize, runDeterministicCheck, summarizeChecks, type CheckResult } from "../lib/regression";
 import { compareGrounding, type RegressionBaseline } from "../lib/regression-policy";
+import { validateCiFixture, calibrationIndex, assertNoCalibrationOverlap } from "../lib/ci-fixture";
 
 // 1. Load and validate the dataset.
 const raw = readJson<unknown>("evals/golden.json");
@@ -28,16 +29,22 @@ if (baseline.datasetKey !== datasetKey) throw new Error("Golden dataset changed.
 if (baseline.judgeKey !== judge.key) throw new Error("Judge changed. Recalibration and new baseline required.");
 
 // 3. Prevent dataset leakage.
+// CI uses a minimal training snapshot plus an index of ALL original
+// calibration inputs. Local runs continue to use the complete splits.
+const ciMode = process.argv.includes("--ci");
 const splits = readJson<{ train: Case[]; dev: Case[]; test: Case[] }>("data/experiments/judge-splits.json");
-const calibration = [...splits.train, ...splits.dev, ...splits.test];
-const calibrationIds = new Set(calibration.map((c) => c.inputId));
-const calibrationMessages = new Set(calibration.map((c) => normalize(c.message)));
+if (!ciMode && (!splits.dev.length || !splits.test.length)) {
+  throw new Error("Minimal CI splits require --ci; use the complete original splits locally");
+}
+const index = ciMode
+  ? validateCiFixture().calibration
+  : calibrationIndex([...splits.train, ...splits.dev, ...splits.test]);
+assertNoCalibrationOverlap(golden, index);
 const examples = readJson<Case[]>("evals/judge-examples.json");
 const exampleMessages = new Set(examples.map((c) => normalize(c.message)));
 for (const c of golden) {
   const message = normalize(c.message);
-  if (c.source?.inputId && calibrationIds.has(c.source.inputId)) throw new Error(`Calibration input overlap: ${c.id}`);
-  if (calibrationMessages.has(message) || exampleMessages.has(message)) throw new Error(`Calibration message overlap: ${c.id}`);
+  if (exampleMessages.has(message)) throw new Error(`Judge example overlap: ${c.id}`);
   if (normalize(instructions).includes(message)) throw new Error(`Golden input found in drafter prompt: ${c.id}`);
   if (normalize(judge.instructions).includes(message)) throw new Error(`Golden input found in judge prompt: ${c.id}`);
 }

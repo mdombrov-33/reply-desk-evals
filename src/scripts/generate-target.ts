@@ -5,10 +5,21 @@ import { db, migrate } from "../lib/db";
 
 import { readJson, writeJson, shuffled } from "../lib/records";
 
-const TARGET_SIZE = 60;
-const SEED = 2026;
+const mode = process.argv[2] ?? "target";
 
-const MANIFEST = "data/experiments/target-cohort.json";
+if (mode !== "target" && mode !== "cascade") {
+  throw new Error("Use target or cascade");
+}
+
+const isCascade = mode === "cascade";
+
+const TARGET_SIZE = isCascade ? 30 : 60;
+
+const SEED = isCascade ? 2027 : 2026;
+
+const MANIFEST = isCascade
+  ? "data/experiments/cascade-cohort.json"
+  : "data/experiments/target-cohort.json";
 
 const dims = {
   language: ["en", "ru", "uk", "mixed ru/en"],
@@ -87,7 +98,7 @@ if (existsSync(MANIFEST)) {
   const selected = shuffled(available, SEED).slice(0, TARGET_SIZE);
 
   cohort = {
-    name: "target-01",
+    name: isCascade ? "cascade-01" : "target-01",
     seed: SEED,
     createdAt: new Date().toISOString(),
     originalInputCount: existingIds.size,

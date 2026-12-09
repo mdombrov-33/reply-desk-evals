@@ -158,7 +158,14 @@ Then return a binary verdict: pass or fail.
     instructions,
   });
 
-  async function score(evidence: Evidence): Promise<JudgeResult> {
+  async function score(evidence: Evidence): Promise<
+    JudgeResult & {
+      usage: {
+        inputTokens: number | null;
+        outputTokens: number | null;
+      };
+    }
+  > {
     const input = {
       message: evidence.message,
       reply: evidence.reply,
@@ -173,7 +180,14 @@ Then return a binary verdict: pass or fail.
       },
     });
 
-    return judgeSchema.parse(result.object);
+    return {
+      ...judgeSchema.parse(result.object),
+
+      usage: {
+        inputTokens: result.usage?.inputTokens ?? null,
+        outputTokens: result.usage?.outputTokens ?? null,
+      },
+    };
   }
 
   return {

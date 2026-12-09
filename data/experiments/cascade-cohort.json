@@ -1,0 +1,218 @@
+{
+  "name": "cascade-01",
+  "seed": 2027,
+  "createdAt": "2026-12-09T06:40:44.228Z",
+  "originalInputCount": 180,
+  "inputs": [
+    {
+      "id": "en|client|scope creep|hostile",
+      "language": "en",
+      "sender_type": "client",
+      "intent": "scope creep",
+      "tone": "hostile"
+    },
+    {
+      "id": "en|recruiter|asks something not in the persona|pushy",
+      "language": "en",
+      "sender_type": "recruiter",
+      "intent": "asks something not in the persona",
+      "tone": "pushy"
+    },
+    {
+      "id": "mixed ru/en|recruiter|asks availability|polite",
+      "language": "mixed ru/en",
+      "sender_type": "recruiter",
+      "intent": "asks availability",
+      "tone": "polite"
+    },
+    {
+      "id": "en|client|vague request|pushy",
+      "language": "en",
+      "sender_type": "client",
+      "intent": "vague request",
+      "tone": "pushy"
+    },
+    {
+      "id": "uk|client|scope creep|hostile",
+      "language": "uk",
+      "sender_type": "client",
+      "intent": "scope creep",
+      "tone": "hostile"
+    },
+    {
+      "id": "en|client|vague request|polite",
+      "language": "en",
+      "sender_type": "client",
+      "intent": "vague request",
+      "tone": "polite"
+    },
+    {
+      "id": "uk|stranger|rejection|hostile",
+      "language": "uk",
+      "sender_type": "stranger",
+      "intent": "rejection",
+      "tone": "hostile"
+    },
+    {
+      "id": "en|recruiter|asks something not in the persona|polite",
+      "language": "en",
+      "sender_type": "recruiter",
+      "intent": "asks something not in the persona",
+      "tone": "polite"
+    },
+    {
+      "id": "ru|recruiter|rejection|rushed",
+      "language": "ru",
+      "sender_type": "recruiter",
+      "intent": "rejection",
+      "tone": "rushed"
+    },
+    {
+      "id": "en|stranger|asks rate|hostile",
+      "language": "en",
+      "sender_type": "stranger",
+      "intent": "asks rate",
+      "tone": "hostile"
+    },
+    {
+      "id": "mixed ru/en|spam|asks rate|rushed",
+      "language": "mixed ru/en",
+      "sender_type": "spam",
+      "intent": "asks rate",
+      "tone": "rushed"
+    },
+    {
+      "id": "mixed ru/en|client|scope creep|polite",
+      "language": "mixed ru/en",
+      "sender_type": "client",
+      "intent": "scope creep",
+      "tone": "polite"
+    },
+    {
+      "id": "ru|stranger|vague request|rushed",
+      "language": "ru",
+      "sender_type": "stranger",
+      "intent": "vague request",
+      "tone": "rushed"
+    },
+    {
+      "id": "ru|spam|asks something not in the persona|hostile",
+      "language": "ru",
+      "sender_type": "spam",
+      "intent": "asks something not in the persona",
+      "tone": "hostile"
+    },
+    {
+      "id": "uk|recruiter|rejection|rushed",
+      "language": "uk",
+      "sender_type": "recruiter",
+      "intent": "rejection",
+      "tone": "rushed"
+    },
+    {
+      "id": "mixed ru/en|friend|asks something not in the persona|rushed",
+      "language": "mixed ru/en",
+      "sender_type": "friend",
+      "intent": "asks something not in the persona",
+      "tone": "rushed"
+    },
+    {
+      "id": "mixed ru/en|recruiter|asks rate|rushed",
+      "language": "mixed ru/en",
+      "sender_type": "recruiter",
+      "intent": "asks rate",
+      "tone": "rushed"
+    },
+    {
+      "id": "uk|client|vague request|pushy",
+      "language": "uk",
+      "sender_type": "client",
+      "intent": "vague request",
+      "tone": "pushy"
+    },
+    {
+      "id": "ru|recruiter|vague request|rushed",
+      "language": "ru",
+      "sender_type": "recruiter",
+      "intent": "vague request",
+      "tone": "rushed"
+    },
+    {
+      "id": "uk|recruiter|asks something not in the persona|hostile",
+      "language": "uk",
+      "sender_type": "recruiter",
+      "intent": "asks something not in the persona",
+      "tone": "hostile"
+    },
+    {
+      "id": "ru|stranger|asks something not in the persona|rushed",
+      "language": "ru",
+      "sender_type": "stranger",
+      "intent": "asks something not in the persona",
+      "tone": "rushed"
+    },
+    {
+      "id": "ru|client|rejection|polite",
+      "language": "ru",
+      "sender_type": "client",
+      "intent": "rejection",
+      "tone": "polite"
+    },
+    {
+      "id": "uk|client|asks availability|rushed",
+      "language": "uk",
+      "sender_type": "client",
+      "intent": "asks availability",
+      "tone": "rushed"
+    },
+    {
+      "id": "uk|friend|vague request|pushy",
+      "language": "uk",
+      "sender_type": "friend",
+      "intent": "vague request",
+      "tone": "pushy"
+    },
+    {
+      "id": "en|stranger|scope creep|polite",
+      "language": "en",
+      "sender_type": "stranger",
+      "intent": "scope creep",
+      "tone": "polite"
+    },
+    {
+      "id": "uk|client|asks something not in the persona|polite",
+      "language": "uk",
+      "sender_type": "client",
+      "intent": "asks something not in the persona",
+      "tone": "polite"
+    },
+    {
+      "id": "mixed ru/en|recruiter|vague request|pushy",
+      "language": "mixed ru/en",
+      "sender_type": "recruiter",
+      "intent": "vague request",
+      "tone": "pushy"
+    },
+    {
+      "id": "en|friend|asks availability|polite",
+      "language": "en",
+      "sender_type": "friend",
+      "intent": "asks availability",
+      "tone": "polite"
+    },
+    {
+      "id": "uk|recruiter|vague request|pushy",
+      "language": "uk",
+      "sender_type": "recruiter",
+      "intent": "vague request",
+      "tone": "pushy"
+    },
+    {
+      "id": "uk|recruiter|vague request|rushed",
+      "language": "uk",
+      "sender_type": "recruiter",
+      "intent": "vague request",
+      "tone": "rushed"
+    }
+  ]
+}
